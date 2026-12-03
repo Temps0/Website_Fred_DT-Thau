@@ -1,9 +1,7 @@
 ---
 import AudienceList from '../components/AudienceList.astro';
-import CtaBand from '../components/CtaBand.astro';
 import FounderPortrait from '../components/FounderPortrait.astro';
 import KeyFacts from '../components/KeyFacts.astro';
-import LearningPath from '../components/LearningPath.astro';
 import LinkButton from '../components/LinkButton.astro';
 import PageHero from '../components/PageHero.astro';
 import PrincipleList from '../components/PrincipleList.astro';
@@ -40,22 +38,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
   </section>
 
-  <section class="chapter chapter--sage" aria-labelledby="path-title">
-    <div class="container" data-reveal>
-      <LearningPath linkTo="/programmes/">
-        <h2 id="path-title" slot="intro">Du constat à l’action</h2>
-        <p class="lead" slot="intro">
-          Trois modules de 3&nbsp;heures, au cœur du programme CAP TRANSITION Étudiants&nbsp;:
-          décoder le dérèglement climatique, comprendre la RSE, puis mesurer son empreinte
-          carbone pour agir.
-        </p>
-      </LearningPath>
-      <p class="path-more">
-        <a href="/programmes/#ecoles">Voir le détail des modules et les tarifs</a>
-      </p>
-    </div>
-  </section>
-
   <section class="chapter chapter--lagoon" aria-labelledby="approach-title">
     <div class="container flow flow--l">
       <div class="chapter-intro" data-reveal>
@@ -89,20 +71,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <KeyFacts label="DT-Thau en bref" />
     </div>
   </section>
-
-  <CtaBand
-    href={contactNav.href}
-    lines={['Passons', 'à l’action']}
-    sentence="Réservez un échange de 30 minutes, en visio ou en présentiel, pour parler de votre situation."
-  />
 </BaseLayout>
 
 <style>
-  .path-more {
-    margin-block-start: var(--space-xl);
-  }
-
-
   .founder {
     display: grid;
     gap: var(--space-xl);

@@ -152,7 +152,7 @@ const isCurrent = (href: string) => currentPath === href || currentPath === href
     padding-block: var(--space-2xs);
   }
 
-  /* The client's round logo, then the wordmark it already carries, set in the title serif. */
+  /* The client's round monogram, then the name and tagline, set in the title serif. */
   .site-header__brand {
     display: flex;
     align-items: center;
@@ -166,7 +166,7 @@ const isCurrent = (href: string) => currentPath === href || currentPath === href
     text-decoration: none;
   }
 
-  /* The logo is supplied as a circle on a transparent ground: it needs no frame. */
+  /* The simplified logo is a circle on a transparent ground: it needs no frame. */
   .site-header__logo {
     flex: none;
     width: 3rem;
@@ -294,8 +294,7 @@ const isCurrent = (href: string) => currentPath === href || currentPath === href
     }
   }
 
-  /* Beside "Menu" and "Contact" the tagline would wrap: the logo carries it, and so does
-     the footer. */
+  /* Beside "Menu" and "Contact" the tagline would wrap: the footer carries it. */
   @media (max-width: 47.99rem) {
     .site-header__tagline {
       display: none;
@@ -330,7 +329,7 @@ const isCurrent = (href: string) => currentPath === href || currentPath === href
   }
 
   /* The narrowest screens still in use: "DT-Thau" in the title serif no longer fits
-     beside "Menu" and "Contact", so the logo carries the brand on its own. The name stays
+     beside "Menu" and "Contact", so the monogram carries the brand on its own. The name stays
      in the page, out of sight, as the accessible name of the link to the home page. */
   @media (max-width: 22rem) {
     .site-header__wordmark {

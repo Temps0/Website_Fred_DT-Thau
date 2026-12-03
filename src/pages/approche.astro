@@ -1,10 +1,9 @@
 ---
-import CtaBand from '../components/CtaBand.astro';
 import LinkButton from '../components/LinkButton.astro';
 import PageHero from '../components/PageHero.astro';
 import PrincipleList from '../components/PrincipleList.astro';
 import { photos } from '../data/photos';
-import { area, contactNav } from '../data/site';
+import { area } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
@@ -42,12 +41,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </div>
     </div>
   </section>
-
-  <CtaBand
-    href={contactNav.href}
-    lines={['Et chez', 'vous ?']}
-    sentence="Un échange de 30 minutes, en visio ou en présentiel, pour en parler."
-  />
 </BaseLayout>
 
 <style>
