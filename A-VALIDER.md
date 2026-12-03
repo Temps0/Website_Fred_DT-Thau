@@ -42,10 +42,10 @@ Politique de confidentialité (`/confidentialite/`) et formulaires :
 - [ ] Des photos réelles : le Bassin de Thau, une intervention en entreprise ou en classe,
       le fondateur sur le territoire. En attendant, le site n’a pas d’autre image que le
       portrait du fondateur : ses sections reposent sur les aplats de couleur de la charte.
-- [ ] Le logo en meilleure définition : la barre de navigation affiche `DTT_logo.png`
-      (782 × 793 px), recadré et réduit à 512 px. Il tient à la taille affichée (48 px),
-      mais un fichier vectoriel ou plus grand serait préférable pour les usages futurs
-      (favicon, impression, réseaux sociaux).
+- [ ] Le logo en version vectorielle : le site affiche le « Logo simplifié » (PNG de
+      1 024 × 1 024 px sur fond blanc), détouré et réduit à 480 px. Il tient aux tailles
+      affichées (48 et 80 px), mais un fichier vectoriel serait préférable pour les usages
+      futurs (favicon, impression, réseaux sociaux).
 - [ ] Qui sommes-nous : l’histoire du projet (le déclic, le constat, l’envie), le parcours
       du fondateur, ses compétences, ses diplômes et certifications vérifiables.
 - [ ] Un exemple concret par principe de l’approche, tiré d’une formation.
@@ -56,18 +56,13 @@ Politique de confidentialité (`/confidentialite/`) et formulaires :
 
 ## 3. Offre et mentions commerciales
 
-- [ ] Régime de TVA : un organisme de formation peut être exonéré (CGI, art. 261-4-4° a) ou
-      en franchise en base (art. 293 B). « HT » serait alors trompeur : afficher « net de
-      taxe » avec la mention légale.
 - [ ] Financement : le catalogue annonce « Financements OPCO / Région Occitanie possibles ».
       Un financement OPCO exige la certification Qualiopi : mention à confirmer.
-- [ ] Type d’attestation remise (participation ou formation).
-- [ ] Noms des formules : le site reprend l’offre commerciale (Découverte, Intermédiaire,
-      Intégral) ; le catalogue dit « Double Module » et « Parcours Complet ».
-- [ ] Prix barrés de l’offre (750, 1 300 et 1 800 € HT) : non affichés, car un prix de
-      référence barré doit avoir été réellement pratiqué.
-- [ ] Simulateur de la page Programmes : il compte une session par groupe de 30 étudiants au
-      plus, chaque session au prix de la formule. À confirmer.
+- [ ] Les prix ne sont plus publiés sur le site (formules, simulateur, prix par étudiant).
+      S’ils reviennent, restent à trancher : le régime de TVA (exonération, CGI,
+      art. 261-4-4° a, ou franchise en base, art. 293 B, auquel cas « HT » serait trompeur),
+      les noms des formules (offre commerciale ou catalogue), les prix barrés (à n’afficher
+      que s’ils ont été réellement pratiqués) et le type d’attestation remise.
 
 ## 4. Choix de textes à valider
 

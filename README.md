@@ -50,7 +50,7 @@ La page `/programmes/` présente les trois publics et leurs programmes.
   ajouter un, copier un fichier existant et le renommer : le nom du fichier devient l’ancre
   du module (`/programmes/#nom-du-fichier`).
 - **Publics et modalités** (présentiel, inter/intra) : `src/data/audiences.ts`.
-- **Offre étudiants** (formules, tarifs, conditions) :
+- **Offre étudiants** (nom, promesse, citation, points forts) :
   `src/data/cap-transition-etudiants.ts`.
 
 | Champ d’un module                                                            | Contenu                                                                                     |
