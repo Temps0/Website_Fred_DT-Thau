@@ -3,7 +3,6 @@ import AudienceList from '../components/AudienceList.astro';
 import CtaBand from '../components/CtaBand.astro';
 import FounderPortrait from '../components/FounderPortrait.astro';
 import KeyFacts from '../components/KeyFacts.astro';
-import LearningPath from '../components/LearningPath.astro';
 import LinkButton from '../components/LinkButton.astro';
 import PageHero from '../components/PageHero.astro';
 import PrincipleList from '../components/PrincipleList.astro';
@@ -37,22 +36,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </p>
       </div>
       <AudienceList />
-    </div>
-  </section>
-
-  <section class="chapter chapter--sage" aria-labelledby="path-title">
-    <div class="container" data-reveal>
-      <LearningPath linkTo="/programmes/">
-        <h2 id="path-title" slot="intro">Du constat à l’action</h2>
-        <p class="lead" slot="intro">
-          Trois modules de 3&nbsp;heures, au cœur du programme CAP TRANSITION Étudiants&nbsp;:
-          décoder le dérèglement climatique, comprendre la RSE, puis mesurer son empreinte
-          carbone pour agir.
-        </p>
-      </LearningPath>
-      <p class="path-more">
-        <a href="/programmes/#ecoles">Voir le détail des modules et les tarifs</a>
-      </p>
     </div>
   </section>
 
@@ -98,11 +81,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 </BaseLayout>
 
 <style>
-  .path-more {
-    margin-block-start: var(--space-xl);
-  }
-
-
   .founder {
     display: grid;
     gap: var(--space-xl);
