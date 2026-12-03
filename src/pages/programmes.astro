@@ -1,7 +1,5 @@
 ---
 import AudienceList from '../components/AudienceList.astro';
-import CtaBand from '../components/CtaBand.astro';
-import FormulaSimulator from '../components/FormulaSimulator.astro';
 import Icon from '../components/Icon.astro';
 import LearningPath from '../components/LearningPath.astro';
 import LinkButton from '../components/LinkButton.astro';
@@ -25,7 +23,6 @@ const otherAudiences = audiences.filter((audience) => audience.id !== 'ecoles');
 // The promise follows the programme name after a colon: lower-case its first letter.
 const studentPromise =
   studentProgramme.promise.charAt(0).toLowerCase() + studentProgramme.promise.slice(1);
-const perStudentBasis = frenchSpacing(studentProgramme.perStudentBasis);
 ---
 
 <BaseLayout
@@ -58,7 +55,7 @@ const perStudentBasis = frenchSpacing(studentProgramme.perStudentBasis);
       </li>
     </ul>
     <div class="actions">
-      <LinkButton href="#tarifs">Voir les formules et tarifs</LinkButton>
+      <LinkButton href={contactNav.href}>Réserver un échange de 30&nbsp;minutes</LinkButton>
     </div>
   </PageHero>
 
@@ -114,46 +111,6 @@ const perStudentBasis = frenchSpacing(studentProgramme.perStudentBasis);
     </div>
   </section>
 
-  <section id="tarifs" class="chapter chapter--lagoon" aria-labelledby="offers-title">
-    <div class="container flow flow--l">
-      <div class="offers-intro" data-reveal>
-        <h2 id="offers-title">Formules et tarifs</h2>
-        <p class="lead">{frenchSpacing(studentProgramme.conditions)}</p>
-      </div>
-
-      <FormulaSimulator />
-
-      <div class="flow flow--m" data-reveal>
-        <p class="per-student">
-          <strong>{studentProgramme.perStudent}</strong> ({perStudentBasis})
-        </p>
-        {/* biome-ignore lint/a11y/noRedundantRoles: Safari drops list semantics when list-style is none */}
-        <ul class="checklist checklist--inline" role="list">
-          {
-            studentProgramme.included.map((item) => (
-              <li>
-                <Icon name="check" />
-                {item}
-              </li>
-            ))
-          }
-          <li>
-            <Icon name="check" />
-            <ToComplete>attestation de participation ou de formation</ToComplete>
-          </li>
-        </ul>
-      </div>
-
-      <aside class="custom-offer" aria-label="Offre sur mesure" data-reveal>
-        <p class="custom-offer__question">{frenchSpacing(studentProgramme.custom.question)}</p>
-        <p>{frenchSpacing(studentProgramme.custom.answer)}</p>
-        <div class="actions">
-          <LinkButton href={contactNav.href}>Réserver un échange de 30&nbsp;minutes</LinkButton>
-        </div>
-      </aside>
-    </div>
-  </section>
-
   <section class="chapter chapter--paper" aria-label="Autres programmes">
     <div class="container others" data-reveal>
       {
@@ -174,12 +131,6 @@ const perStudentBasis = frenchSpacing(studentProgramme.perStudentBasis);
       }
     </div>
   </section>
-
-  <CtaBand
-    href={contactNav.href}
-    lines={['Par où', 'commencer ?']}
-    sentence="Échangeons sur votre situation, en visio ou en présentiel."
-  />
 </BaseLayout>
 
 <style>
@@ -227,12 +178,6 @@ const perStudentBasis = frenchSpacing(studentProgramme.perStudentBasis);
     list-style: none;
   }
 
-  .checklist--inline {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2xs) var(--space-l);
-  }
-
   /* The deck's quote, as a statement set in the title serif. */
   .quote {
     margin: 0;
@@ -247,35 +192,6 @@ const perStudentBasis = frenchSpacing(studentProgramme.perStudentBasis);
   .modules {
     display: grid;
     gap: var(--space-l);
-  }
-
-  .offers-intro {
-    display: grid;
-    gap: var(--space-m);
-  }
-
-  @media (min-width: 56rem) {
-    .offers-intro {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      align-items: baseline;
-    }
-  }
-
-  .per-student {
-    font-size: var(--step-1);
-  }
-
-  .custom-offer {
-    display: grid;
-    gap: var(--space-s);
-    padding: clamp(1.5rem, 1rem + 2vw, 3rem);
-    background-color: var(--green-deep-raised);
-  }
-
-  .custom-offer__question {
-    color: var(--color-heading);
-    font-size: var(--step-1);
-    font-weight: var(--weight-bold);
   }
 
   /* Stacked, each offer's button must read as its own, not as a label over the next. */
