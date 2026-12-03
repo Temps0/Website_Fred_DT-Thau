@@ -1,7 +1,7 @@
 ---
 /**
  * The last cover of the page: one deep green field, as the charter's conclusion pages.
- * The logo and the name open it, the site map and the address sit beside them on panels
+ * The logo beside the name opens it, the site map and the address sit beside them on panels
  * a tone step above the field, the questionnaire is the one gold thing on it and the one
  * thing to click, and the legal line closes it.
  */
@@ -116,7 +116,8 @@ const year = new Date().getFullYear();
    */
   .site-footer {
     --color-focus: var(--color-accent-on-dark);
-    padding-block: var(--space-chapter);
+    /* The legal line closes the page: it sits close to the bottom edge. */
+    padding-block: var(--space-chapter) var(--space-m);
     background-color: var(--green-deep);
     color: var(--color-on-dark);
   }
@@ -162,9 +163,15 @@ const year = new Date().getFullYear();
   }
 
   /* ---- The brand ---------------------------------------------------------- */
+  /* The logo on the left of the name and tagline, the statement under both: one row
+     fewer than stacking the logo on top. */
   .site-footer__brand {
     display: grid;
-    gap: var(--space-m);
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-m) var(--space-s);
+    /* Stretched to the height of the panels beside it, it keeps its rows together. */
+    align-content: start;
+    align-items: center;
     justify-items: start;
     max-width: 34rem;
   }
@@ -200,6 +207,7 @@ const year = new Date().getFullYear();
   }
 
   .site-footer__statement {
+    grid-column: 1 / -1;
     color: var(--color-on-dark-muted);
   }
 
