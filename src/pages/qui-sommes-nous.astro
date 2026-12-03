@@ -1,12 +1,11 @@
 ---
 import { Picture } from 'astro:assets';
-import CtaBand from '../components/CtaBand.astro';
 import FounderPortrait from '../components/FounderPortrait.astro';
 import KeyFacts from '../components/KeyFacts.astro';
 import PageHero from '../components/PageHero.astro';
 import ToComplete from '../components/ToComplete.astro';
 import { photos } from '../data/photos';
-import { area, brand, contactNav, founder } from '../data/site';
+import { area, brand, founder } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { frenchSpacing } from '../lib/text';
 
@@ -128,12 +127,6 @@ const values = [
       </div>
     </div>
   </section>
-
-  <CtaBand
-    href={contactNav.href}
-    lines={['Faisons', 'connaissance']}
-    sentence="Un échange de 30 minutes, en visio ou en présentiel."
-  />
 </BaseLayout>
 
 <style>

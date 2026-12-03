@@ -1,6 +1,5 @@
 ---
 import AudienceList from '../components/AudienceList.astro';
-import CtaBand from '../components/CtaBand.astro';
 import FounderPortrait from '../components/FounderPortrait.astro';
 import KeyFacts from '../components/KeyFacts.astro';
 import LinkButton from '../components/LinkButton.astro';
@@ -72,12 +71,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <KeyFacts label="DT-Thau en bref" />
     </div>
   </section>
-
-  <CtaBand
-    href={contactNav.href}
-    lines={['Passons', 'à l’action']}
-    sentence="Réservez un échange de 30 minutes, en visio ou en présentiel, pour parler de votre situation."
-  />
 </BaseLayout>
 
 <style>

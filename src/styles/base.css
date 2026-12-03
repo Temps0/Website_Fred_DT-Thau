@@ -246,17 +246,6 @@ main:focus {
   background-color: var(--field);
   color: var(--color-on-dark);
 }
-/* Matt gold field: only anthracite reads on it at text size (4.7:1). */
-.chapter--gold {
-  --field: var(--gold);
-  --button-secondary-bg: var(--cream);
-  --color-focus: var(--anthracite);
-  --color-link: var(--anthracite);
-  --color-heading: var(--anthracite);
-  --color-text: var(--anthracite);
-  --color-text-muted: var(--anthracite);
-  --color-accent-text: var(--anthracite);
-}
 
 /* Vertical rhythm between siblings; modifiers pick a step of the spacing scale. */
 .flow > * + * {
