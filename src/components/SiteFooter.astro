@@ -170,9 +170,15 @@ const year = new Date().getFullYear();
     max-width: 34rem;
   }
 
+  /* The logo is drawn in the deep green of this field on a transparent ground: a cream
+     disc keeps its letters and circle visible. */
   .site-footer__logo {
+    box-sizing: content-box;
     width: 5rem;
     height: auto;
+    padding: var(--space-2xs);
+    border-radius: 50%;
+    background-color: var(--cream);
   }
 
   /* The name and what it stands for, set tight: one wordmark, two lines, two faces kept in
