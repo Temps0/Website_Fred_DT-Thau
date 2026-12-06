@@ -104,7 +104,7 @@ export async function handleSurveyPost(
       'Indiquez une adresse e-mail valide, par exemple nom@entreprise.fr.';
   } else if (values.email !== '' && !values.contactConsent) {
     errors[SURVEY_CONSENT_FIELD] =
-      'Cochez la case pour nous autoriser à vous recontacter, ou effacez votre adresse e-mail.';
+      'Cochez la case pour m’autoriser à vous recontacter, ou effacez votre adresse e-mail.';
   } else if (values.email === '' && values.contactConsent) {
     errors[SURVEY_EMAIL_FIELD] = 'Indiquez votre adresse e-mail, ou décochez la case.';
   }

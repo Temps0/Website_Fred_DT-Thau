@@ -44,23 +44,26 @@ sont ajoutés automatiquement.
 
 ### Programmes CAP TRANSITION
 
-La page `/programmes/` présente les trois publics et leurs programmes.
+La page `/programmes/` présente une section par public (`/programmes/#ecoles`, `#pme`,
+`#collectivites`), toutes sur le même modèle : à qui il s’adresse, pourquoi s’engager,
+puis les trois modules de 3 heures.
 
-- **Modules** : un fichier Markdown par module dans `src/content/modules/`. Pour en
-  ajouter un, copier un fichier existant et le renommer : le nom du fichier devient l’ancre
-  du module (`/programmes/#nom-du-fichier`).
-- **Publics et modalités** (présentiel, inter/intra) : `src/data/audiences.ts`.
+- **Programmes PME et Territoire** (promesse, participants, raisons, modules) :
+  `src/data/programmes.ts`.
 - **Offre étudiants** (nom, promesse, citation, points forts) :
-  `src/data/cap-transition-etudiants.ts`.
+  `src/data/cap-transition-etudiants.ts` ; ses modules : un fichier Markdown par module
+  dans `src/content/modules/`, affichés dans l’ordre de `order`.
+- **Publics et modalités** (présentiel, inter/intra) : `src/data/audiences.ts`.
 
 | Champ d’un module                                                            | Contenu                                                                                     |
 | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `title`, `tagline`, `duration`, `objective`, `skill`                         | obligatoires ; `skill` est la « compétence acquise »                                        |
-| `theme`, `verb`, `pathStep`                                                  | badge (« Climat »), verbe (« Décoder ») et étape du parcours (« Comprendre la menace »)     |
+| `title`, `objective`, `skill`                                                | obligatoires ; `skill` est la « compétence acquise »                                        |
+| `theme`, `verb`, `pathStep`, `tagline`, `icon`, `duration`                   | obligatoires mais non affichés pour l’instant (chaque carte indique « 3 h »)                |
 | `topics`                                                                     | liste des points du programme                                                               |
-| `icon`                                                                       | pictogramme, parmi ceux de `src/lib/icons.ts`                                               |
 | `order`                                                                      | position dans le parcours (croissante)                                                      |
 | `prerequisites`, `access`, `price`, `methods`, `assessment`, `accessibility` | facultatifs : informations exigées par Qualiopi, affichées seulement si elles sont remplies |
+
+Le champ `price` n’est pas publié : les prix ne figurent pas sur le site.
 
 Les pictogrammes viennent de [Lucide](https://lucide.dev) (licence ISC). Pour en ajouter
 un, l’importer dans `src/lib/icons.ts` sous son nom Lucide.

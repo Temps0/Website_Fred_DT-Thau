@@ -1,33 +1,62 @@
 ---
-import AudienceList from '../components/AudienceList.astro';
 import Icon from '../components/Icon.astro';
-import LearningPath from '../components/LearningPath.astro';
-import LinkButton from '../components/LinkButton.astro';
-import ModuleCard from '../components/ModuleCard.astro';
 import PageHero from '../components/PageHero.astro';
+import ProgrammeSection from '../components/ProgrammeSection.astro';
 import ToComplete from '../components/ToComplete.astro';
-import { audiences, modalities } from '../data/audiences';
+import { type Audience, audiences, modalities } from '../data/audiences';
 import { studentProgramme } from '../data/cap-transition-etudiants';
 import { photos } from '../data/photos';
-import { contactNav } from '../data/site';
+import { type Programme, pmeProgramme, territoryProgramme } from '../data/programmes';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getModules } from '../lib/modules';
-import { frenchSpacing } from '../lib/text';
 
-const modules = await getModules();
-const schools = audiences.find((audience) => audience.id === 'ecoles');
-if (!schools) {
-  throw new Error('Audience "ecoles" is missing from src/data/audiences.ts');
+/** The audience of the given id, or a build error naming the missing entry. */
+function audience(id: string): Audience {
+  const found = audiences.find((item) => item.id === id);
+  if (!found) {
+    throw new Error(`Audience "${id}" is missing from src/data/audiences.ts`);
+  }
+  return found;
 }
-const otherAudiences = audiences.filter((audience) => audience.id !== 'ecoles');
-// The promise follows the programme name after a colon: lower-case its first letter.
-const studentPromise =
-  studentProgramme.promise.charAt(0).toLowerCase() + studentProgramme.promise.slice(1);
+
+// The students' programme is told the same way as the other two: its modules come from
+// the content collection, its strong points stand for the reasons to get involved.
+const studentModules = await getModules();
+const schoolProgramme: Programme = {
+  audienceId: 'ecoles',
+  name: studentProgramme.name,
+  promise: studentProgramme.promise,
+  participants: 'Étudiants de toutes les filières, en école, à l’université ou en CFA.',
+  stakesTitle: 'Les points forts',
+  stakes: studentProgramme.highlights.map((title) => ({ title })),
+  quote: studentProgramme.quote,
+  modules: studentModules.map(({ data }) => ({
+    title: data.title,
+    objective: data.objective,
+    points: data.topics,
+    // The Qualiopi details that are filled in; prices are not published on the site.
+    details: [
+      { term: 'Compétence acquise', value: data.skill },
+      { term: 'Prérequis', value: data.prerequisites },
+      { term: 'Modalités et délais d’accès', value: data.access },
+      { term: 'Méthodes pédagogiques', value: data.methods },
+      { term: 'Évaluation', value: data.assessment },
+      { term: 'Accessibilité', value: data.accessibility },
+    ].filter((item): item is { term: string; value: string } => Boolean(item.value)),
+  })),
+};
+
+// One chapter per audience, in the order of the catalogue; the colours alternate.
+const sections = [
+  { programme: schoolProgramme, photo: photos.climateFreskStudents, tone: 'paper' },
+  { programme: pmeProgramme, photo: photos.oysterTables, tone: 'sage' },
+  { programme: territoryProgramme, photo: photos.lido, tone: 'paper' },
+] as const;
 ---
 
 <BaseLayout
   title="Programmes CAP TRANSITION : écoles, PME, collectivités"
-  description="Programmes CAP TRANSITION de DT-Thau : formations courtes et concrètes à la transition écologique pour écoles, TPE/PME et collectivités du Bassin de Thau."
+  description="Programmes CAP TRANSITION de DT-Thau : trois parcours de trois modules de 3 heures pour les écoles, les TPE/PME et les collectivités du Bassin de Thau."
 >
   <PageHero
     lines={['CAP TRANSITION']}
@@ -36,8 +65,8 @@ const studentPromise =
     photo={photos.solarCanopy}
   >
     <p class="lead">
-      Des formations courtes et concrètes pour comprendre les enjeux écologiques et leurs
-      conséquences sur l’entreprise.
+      Trois programmes de formations courtes et concrètes, un par public, chacun en trois
+      modules de 3&nbsp;heures.
     </p>
     {/* biome-ignore lint/a11y/noRedundantRoles: Safari drops list semantics when list-style is none */}
     <ul class="modalities" role="list" aria-label="Modalités">
@@ -54,83 +83,36 @@ const studentPromise =
         <ToComplete>financement possible, selon la certification Qualiopi</ToComplete>
       </li>
     </ul>
-    <div class="actions">
-      <LinkButton href={contactNav.href}>Réserver un échange de 30&nbsp;minutes</LinkButton>
-    </div>
+    <nav class="audience-picker" aria-label="Programmes par public">
+      {/* biome-ignore lint/a11y/noRedundantRoles: Safari drops list semantics when list-style is none */}
+      <ul role="list">
+        {
+          sections.map(({ programme }) => {
+            const item = audience(programme.audienceId);
+            return (
+              <li>
+                <a class="audience-picker__link" href={`#${item.id}`}>
+                  <Icon name={item.icon} />
+                  <span>{item.name}</span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
   </PageHero>
 
-  <section class="chapter chapter--paper" aria-labelledby="audiences-title">
-    <div class="container flow flow--l">
-      <div class="chapter-intro" data-reveal>
-        <h2 id="audiences-title">Pour qui&nbsp;?</h2>
-        <p class="lead">Accompagner les acteurs locaux vers un modèle durable et responsable.</p>
-      </div>
-      <AudienceList />
-    </div>
-  </section>
-
-  <section id="ecoles" class="chapter chapter--sage" aria-labelledby="ecoles-title">
-    <div class="container programme">
-      <header class="programme-intro" data-reveal>
-        <div class="flow flow--m">
-          <h2 id="ecoles-title">{schools.name}</h2>
-          <p class="lead">{frenchSpacing(`${studentProgramme.name} : ${studentPromise}`)}</p>
-          {/* biome-ignore lint/a11y/noRedundantRoles: Safari drops list semantics when list-style is none */}
-          <ul class="checklist" role="list">
-            {
-              studentProgramme.highlights.map((item) => (
-                <li>
-                  <Icon name="check" />
-                  {item}
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-        <blockquote class="quote">
-          <p>{frenchSpacing(studentProgramme.quote)}</p>
-        </blockquote>
-      </header>
-
-      <section aria-labelledby="path-title">
-        <LearningPath linkTo="">
-          <h3 id="path-title" class="subtitle" slot="intro">Le parcours</h3>
-          <p class="lead" slot="intro">
-            Décoder, comprendre, puis agir&nbsp;: les trois étapes du parcours complet.
-            Choisissez une étape pour lire le détail de son module.
-          </p>
-        </LearningPath>
-      </section>
-
-      <section class="flow flow--l" aria-labelledby="modules-title">
-        <h3 id="modules-title" class="subtitle">Les 3 modules de 3&nbsp;heures</h3>
-        <div class="modules" data-reveal>
-          {modules.map((module) => <ModuleCard module={module} as="h4" />)}
-        </div>
-      </section>
-    </div>
-  </section>
-
-  <section class="chapter chapter--paper" aria-label="Autres programmes">
-    <div class="container others" data-reveal>
-      {
-        otherAudiences.map((audience) => (
-          <section
-            id={audience.id}
-            class="flow flow--m"
-            aria-labelledby={`${audience.id}-title`}
-          >
-            <h2 id={`${audience.id}-title`}>{audience.name}</h2>
-            <p class="lead">{frenchSpacing(audience.summary)}</p>
-            <p>Contenu et tarifs sur devis, selon vos enjeux et votre organisation.</p>
-            <div class="actions">
-              <LinkButton href={contactNav.href}>Échanger sur votre besoin</LinkButton>
-            </div>
-          </section>
-        ))
-      }
-    </div>
-  </section>
+  {
+    sections.map(({ programme, photo, tone }) => (
+      <ProgrammeSection
+        audience={audience(programme.audienceId)}
+        programme={programme}
+        photo={photo}
+        tone={tone}
+      />
+    ))
+  }
 </BaseLayout>
 
 <style>
@@ -142,68 +124,40 @@ const studentPromise =
     list-style: none;
   }
 
-  .modalities li,
-  .checklist li {
+  .modalities li {
     display: flex;
     align-items: center;
     gap: var(--space-2xs);
   }
 
-  /* The intro, the path and the modules: a chapter-sized gap between each. */
-  .programme > * + * {
-    margin-block-start: var(--space-chapter);
-  }
-
-  .subtitle {
-    font-size: var(--step-4);
-  }
-
-  .programme-intro {
-    display: grid;
-    gap: var(--space-xl);
-    align-items: center;
-  }
-
-  @media (min-width: 56rem) {
-    .programme-intro {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      column-gap: var(--space-2xl);
-    }
-  }
-
-  .checklist {
-    display: grid;
-    gap: var(--space-2xs);
+  /* Three ways into the page, one per audience: buttons of the deep green field. */
+  .audience-picker ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
     padding: 0;
     list-style: none;
   }
 
-  /* The deck's quote, as a statement set in the title serif. */
-  .quote {
-    margin: 0;
-    color: var(--color-heading);
-    font-family: var(--font-display);
-    /* A statement: three lines on desktop, four on a phone. */
-    font-size: var(--step-1);
-    font-weight: var(--weight-medium);
-    line-height: 1.25;
+  .audience-picker__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-height: var(--tap-min);
+    padding: var(--space-2xs) var(--space-s);
+    border-radius: var(--radius-control);
+    background-color: var(--green-deep-raised);
+    color: var(--color-on-dark);
+    font-weight: var(--weight-semibold);
+    text-decoration: none;
+    transition: background-color var(--duration-base) var(--ease-out);
   }
 
-  .modules {
-    display: grid;
-    gap: var(--space-l);
+  .audience-picker__link:hover {
+    background-color: var(--green-deep-lit);
   }
 
-  /* Stacked, each offer's button must read as its own, not as a label over the next. */
-  .others {
-    display: grid;
-    gap: calc(var(--space-chapter) * 1.5);
-  }
-
-  @media (min-width: 56rem) {
-    .others {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: var(--space-2xl);
-    }
+  .audience-picker__link :global(.icon) {
+    color: var(--color-accent-on-dark);
   }
 </style>

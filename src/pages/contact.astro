@@ -55,8 +55,8 @@ const titlePrefix = hasError ? 'Erreur : ' : isSent ? 'Message envoyé : ' : '';
   {/* A shorter first screen: the form, the point of the page, starts close to the top. */}
   <PageHero lines={['Échangeons sur', 'votre projet']} titleId="contact-title" size="m" compact>
     <p class="lead">
-      Réservez un échange de 30&nbsp;minutes, en visio ou en présentiel&nbsp;: écrivez-nous vos
-      besoins et vos disponibilités, nous vous recontactons pour fixer le rendez-vous.
+      Réservez un échange de 30&nbsp;minutes, en visio ou en présentiel&nbsp;: écrivez-moi vos
+      besoins et vos disponibilités, je vous recontacte pour fixer le rendez-vous.
     </p>
     {
       !isSent && !hasError && (
@@ -76,7 +76,7 @@ const titlePrefix = hasError ? 'Erreur : ' : isSent ? 'Message envoyé : ' : '';
           isSent && (
             <FormNotice tone="success" title="Merci, votre message a bien été envoyé.">
               <p>
-                Nous vous répondons sous <ToComplete>délai de réponse</ToComplete>.
+                Je vous réponds sous <ToComplete>délai de réponse</ToComplete>.
               </p>
             </FormNotice>
           )
@@ -85,7 +85,7 @@ const titlePrefix = hasError ? 'Erreur : ' : isSent ? 'Message envoyé : ' : '';
           outcome?.status === 'too-fast' && (
             <FormNotice tone="error" title="Votre message n’a pas encore été envoyé.">
               <p>
-                Pour nous protéger des envois automatiques, patientez quelques secondes puis
+                Pour me protéger des envois automatiques, patientez quelques secondes puis
                 envoyez de nouveau le formulaire&nbsp;: votre saisie a été conservée.
               </p>
             </FormNotice>
@@ -105,7 +105,7 @@ const titlePrefix = hasError ? 'Erreur : ' : isSent ? 'Message envoyé : ' : '';
         {
           (outcome?.status === 'failed' || outcome?.status === 'unreadable') && (
             <FormNotice tone="error" title="Votre message n’a pas pu être enregistré.">
-              <p>Un problème technique est survenu de notre côté. Réessayez un peu plus tard.</p>
+              <p>Un problème technique est survenu de mon côté. Réessayez un peu plus tard.</p>
             </FormNotice>
           )
         }
@@ -190,7 +190,7 @@ const titlePrefix = hasError ? 'Erreur : ' : isSent ? 'Message envoyé : ' : '';
 
           <div class="flow">
             <button type="submit" class="button button--primary">Envoyer ma demande</button>
-            <p>Nous vous répondons sous <ToComplete>délai de réponse</ToComplete>.</p>
+            <p>Je vous réponds sous <ToComplete>délai de réponse</ToComplete>.</p>
           </div>
         </form>
 
@@ -244,14 +244,14 @@ const titlePrefix = hasError ? 'Erreur : ' : isSent ? 'Message envoyé : ' : '';
             <p><a href={founder.linkedin}>Profil LinkedIn de {founder.name}</a></p>
           </address>
           <p>
-            Nous intervenons auprès des entreprises, des établissements d’enseignement et des
+            J’interviens auprès des entreprises, des établissements d’enseignement et des
             collectivités du {area}.
           </p>
         </section>
 
         <section aria-labelledby="survey-title" class="survey-teaser flow">
           <h2 id="survey-title" class="contact-subtitle">Entreprise du {area}&nbsp;?</h2>
-          <p>Aidez-nous à mieux connaître vos besoins en répondant à notre questionnaire.</p>
+          <p>Aidez-moi à mieux connaître vos besoins en répondant à mon questionnaire.</p>
           <LinkButton href={surveyNav.href} variant="secondary">Répondre au questionnaire</LinkButton>
         </section>
       </aside>
