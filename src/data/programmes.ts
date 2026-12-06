@@ -32,7 +32,7 @@ export interface Programme {
   quote?: string;
   /**
    * The three modules of 3 hours, in order. Give an objective to all of a programme's
-   * modules or to none: side by side, the cards share their rows.
+   * modules or to none: side by side, the notes share their rows.
    */
   modules: ProgrammeModule[];
 }

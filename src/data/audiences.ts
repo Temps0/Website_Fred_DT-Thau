@@ -2,7 +2,8 @@ import type { IconName } from '../lib/icons';
 
 /**
  * The three audiences of the CAP TRANSITION programmes, with the wording of the client's
- * catalogue (docs/V1 Ntebook Synthèse catalogue).
+ * catalogue (docs/V1 Ntebook Synthèse catalogue). A no-break space ties "&" to the word
+ * before it, so it never stands alone at the start of a line.
  */
 
 export interface Audience {
@@ -16,7 +17,7 @@ export interface Audience {
 export const audiences: Audience[] = [
   {
     id: 'ecoles',
-    name: 'Écoles, universités & CFA',
+    name: 'Écoles, universités\u00a0& CFA',
     icon: 'graduation-cap',
     summary: 'Programme « CAP TRANSITION Étudiants » : donner les clés de l’action en entreprise.',
   },
@@ -28,7 +29,7 @@ export const audiences: Audience[] = [
   },
   {
     id: 'collectivites',
-    name: 'Collectivités & associations',
+    name: 'Collectivités\u00a0& associations',
     icon: 'landmark',
     summary: 'Sensibiliser et structurer l’action territoriale et grand public.',
   },
