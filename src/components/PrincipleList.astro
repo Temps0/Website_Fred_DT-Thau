@@ -85,10 +85,16 @@ const principlePhotos: Record<string, Photo> = {
     gap: var(--space-m);
   }
 
-  /* Each card sets the inks that read on its own colour. */
+  /*
+   * Each card sets the inks that read on its own colour. Its word, photograph and sentence
+   * sit on rows shared with the cards beside it (subgrid), so the photographs start level
+   * and the sentences too, however long each one runs.
+   */
   .principles--fan .principle {
     display: grid;
-    grid-template-rows: auto auto 1fr;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    align-content: start;
     gap: var(--space-s);
     padding: var(--space-m);
     background-color: var(--card);
