@@ -1,0 +1,175 @@
+---
+/**
+ * Where am I on the page: one pictogram per audience, fixed on the right edge of wide
+ * screens. The one whose chapter is in the middle of the screen turns deep green; each is
+ * a link to its chapter and shows its name on hover or focus. It appears once the first chapter is
+ * reached and leaves with the last one.
+ *
+ * Without JavaScript it stays a plain list of links, all visible and none marked current.
+ */
+import type { Audience } from '../data/audiences';
+import Icon from './Icon.astro';
+
+interface Props {
+  audiences: Audience[];
+}
+
+const { audiences } = Astro.props;
+---
+
+<nav class="section-indicator" aria-label="Position dans la page" data-section-indicator>
+  {/* biome-ignore lint/a11y/noRedundantRoles: Safari drops list semantics when list-style is none */}
+  <ul role="list">
+    {
+      audiences.map((audience) => (
+        <li>
+          <a class="section-indicator__link" href={`#${audience.id}`} data-target={audience.id}>
+            <span class="section-indicator__label">{audience.name}</span>
+            <span class="section-indicator__dot">
+              <Icon name={audience.icon} />
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-section-indicator]');
+  const links = nav ? [...nav.querySelectorAll<HTMLAnchorElement>('[data-target]')] : [];
+  const sections = links
+    .map((link) => document.getElementById(link.dataset.target ?? ''))
+    .filter((section): section is HTMLElement => section !== null);
+
+  if (nav && sections.length > 0 && 'IntersectionObserver' in window) {
+    const visible = new Set<string>();
+
+    const update = () => {
+      // The chapter crossing the middle of the screen; none above the first or below the last.
+      const current = sections.find((section) => visible.has(section.id))?.id;
+      nav.classList.toggle('is-idle', current === undefined);
+      for (const link of links) {
+        if (link.dataset.target === current) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const id = (entry.target as HTMLElement).id;
+          if (entry.isIntersecting) visible.add(id);
+          else visible.delete(id);
+        }
+        update();
+      },
+      // A line across the middle of the screen: one chapter crosses it at a time.
+      { rootMargin: '-50% 0px -50% 0px' },
+    );
+
+    for (const section of sections) observer.observe(section);
+    nav.classList.add('is-idle');
+  }
+</script>
+
+<style>
+  /* Wide screens only: on a phone the right edge belongs to the text. */
+  .section-indicator {
+    display: none;
+  }
+
+  @media (min-width: 64rem) {
+    .section-indicator {
+      position: fixed;
+      z-index: 5;
+      inset-block-start: 50%;
+      inset-inline-end: var(--space-s);
+      display: block;
+      transform: translateY(-50%);
+      transition:
+        opacity var(--duration-base) var(--ease-out),
+        visibility var(--duration-base);
+    }
+  }
+
+  .section-indicator.is-idle {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .section-indicator ul {
+    display: grid;
+    gap: var(--space-xs);
+    justify-items: end;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Only the pictogram takes the pointer: the link's box also spans the hidden name, over
+     the content. Hovering or clicking the pictogram still hovers and follows the link. */
+  .section-indicator__link {
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+    gap: var(--space-2xs);
+    color: var(--green-forest);
+    font-weight: var(--weight-semibold);
+    text-decoration: none;
+  }
+
+  .section-indicator__dot {
+    display: grid;
+    place-items: center;
+    width: var(--tap-min);
+    height: var(--tap-min);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 50%;
+    background-color: var(--cream);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+    pointer-events: auto;
+    transition: background-color var(--duration-base) var(--ease-out);
+  }
+
+  .section-indicator__dot :global(.icon) {
+    color: var(--green-forest);
+  }
+
+  /* The name shows on hover or focus only: always shown, it would cover the chapter's
+     content beside it. The current chapter is told by its deep green pictogram, and to
+     assistive technologies by aria-current. */
+  .section-indicator__label {
+    padding: var(--space-3xs) var(--space-xs);
+    border-radius: var(--radius-control);
+    background-color: var(--cream);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+    font-size: var(--step--1);
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+
+  .section-indicator__link:hover .section-indicator__label,
+  .section-indicator__link:focus-visible .section-indicator__label {
+    opacity: 1;
+  }
+
+  .section-indicator__link[aria-current] .section-indicator__dot {
+    border-color: var(--green-deep);
+    background-color: var(--green-deep);
+  }
+
+  .section-indicator__link[aria-current] .section-indicator__dot :global(.icon) {
+    color: var(--cream);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .section-indicator,
+    .section-indicator__dot,
+    .section-indicator__label {
+      transition: none;
+    }
+  }
+</style>

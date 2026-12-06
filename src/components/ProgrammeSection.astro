@@ -152,6 +152,13 @@ const moduleRows = 3 + Number(hasObjectives);
     gap: var(--space-2xl);
   }
 
+  /* Room on the right for the position indicator of wide screens (SectionIndicator). */
+  @media (min-width: 64rem) {
+    .programme__inner {
+      padding-inline-end: calc(var(--tap-min) + var(--space-l));
+    }
+  }
+
   /* ---- Who it is for -------------------------------------------------------- */
   .programme__head {
     display: grid;

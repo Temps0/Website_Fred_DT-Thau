@@ -2,6 +2,7 @@
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
 import ProgrammeSection from '../components/ProgrammeSection.astro';
+import SectionIndicator from '../components/SectionIndicator.astro';
 import ToComplete from '../components/ToComplete.astro';
 import { type Audience, audiences, modalities } from '../data/audiences';
 import { studentProgramme } from '../data/cap-transition-etudiants';
@@ -43,6 +44,7 @@ const sections = [
   { programme: pmeProgramme, photo: photos.oysterTables, tone: 'sage' },
   { programme: territoryProgramme, photo: photos.lido, tone: 'paper' },
 ] as const;
+const sectionAudiences = sections.map(({ programme }) => audience(programme.audienceId));
 ---
 
 <BaseLayout
@@ -78,17 +80,14 @@ const sections = [
       {/* biome-ignore lint/a11y/noRedundantRoles: Safari drops list semantics when list-style is none */}
       <ul role="list">
         {
-          sections.map(({ programme }) => {
-            const item = audience(programme.audienceId);
-            return (
-              <li>
-                <a class="audience-picker__link" href={`#${item.id}`}>
-                  <Icon name={item.icon} />
-                  <span>{item.name}</span>
-                </a>
-              </li>
-            );
-          })
+          sectionAudiences.map((item) => (
+            <li>
+              <a class="audience-picker__link" href={`#${item.id}`}>
+                <Icon name={item.icon} />
+                <span>{item.name}</span>
+              </a>
+            </li>
+          ))
         }
       </ul>
     </nav>
@@ -104,6 +103,8 @@ const sections = [
       />
     ))
   }
+
+  <SectionIndicator audiences={sectionAudiences} />
 </BaseLayout>
 
 <style>
