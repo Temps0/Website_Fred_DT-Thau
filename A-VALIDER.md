@@ -46,7 +46,7 @@ Politique de confidentialité (`/confidentialite/`) et formulaires :
       1 024 × 1 024 px sur fond blanc), détouré et réduit à 480 px. Il tient aux tailles
       affichées (48 et 80 px), mais un fichier vectoriel serait préférable pour les usages
       futurs (favicon, impression, réseaux sociaux).
-- [ ] Qui sommes-nous : l’histoire du projet (le déclic, le constat, l’envie), le parcours
+- [ ] Qui suis-je : l’histoire du projet (le déclic, le constat, l’envie), le parcours
       du fondateur, ses compétences, ses diplômes et certifications vérifiables.
 - [ ] Un exemple concret par principe de l’approche, tiré d’une formation.
 - [ ] Le contenu des programmes TPE / PME et Collectivités & associations : ils sont
@@ -72,8 +72,6 @@ Politique de confidentialité (`/confidentialite/`) et formulaires :
       « TPE / PME » et « Collectivités & associations ».
 - [ ] Titre du questionnaire, raccourci en « Quels sont vos besoins ? » (il était
       « Transition écologique : quels besoins pour les entreprises du Bassin de Thau ? »).
-- [ ] « Qui sommes-nous ? » ou « Qui suis-je ? » : avec un fondateur seul, le « je » est
-      plus direct.
 - [ ] Les descriptions des trois valeurs (Pédagogie, Pragmatisme, Responsabilité), et
       l’explication du principe « Flexible », rédigées d’après le brief et le catalogue.
 - [ ] Sur la page Approche, « des étudiants » est devenu « des participants », pour couvrir

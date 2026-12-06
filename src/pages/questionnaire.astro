@@ -67,7 +67,7 @@ const titlePrefix = outcome !== undefined ? 'Erreur : ' : isSent ? 'Merci : ' : 
 
 <BaseLayout
   title={`${titlePrefix}Questionnaire : vos besoins en transition écologique`}
-  description="Entreprise du Bassin de Thau ? Répondez à notre questionnaire sur vos besoins de formation à la transition écologique et à la RSE, sans indiquer votre nom ni celui de votre entreprise."
+  description="Entreprise du Bassin de Thau ? Répondez à mon questionnaire sur vos besoins de formation à la transition écologique et à la RSE, sans indiquer votre nom ni celui de votre entreprise."
 >
   {/* A shorter first screen: the questions, the point of the page, start close to the top. */}
   <PageHero lines={[title]} titleId="survey-title" size="m" compact>
@@ -124,7 +124,7 @@ const titlePrefix = outcome !== undefined ? 'Erreur : ' : isSent ? 'Merci : ' : 
       isSent ? (
         <FormNotice tone="success" title={`Merci pour vos réponses\u00a0!`}>
           <p>
-            Elles nous aident à construire des formations utiles aux entreprises du {area}.
+            Elles m’aident à construire des formations utiles aux entreprises du {area}.
           </p>
           <p>
             <a href="/">Retour à l’accueil</a>
@@ -135,7 +135,7 @@ const titlePrefix = outcome !== undefined ? 'Erreur : ' : isSent ? 'Merci : ' : 
           {outcome?.status === 'too-fast' && (
             <FormNotice tone="error" title="Vos réponses n’ont pas encore été envoyées.">
               <p>
-                Pour nous protéger des envois automatiques, patientez quelques secondes puis
+                Pour me protéger des envois automatiques, patientez quelques secondes puis
                 envoyez de nouveau le questionnaire&nbsp;: vos réponses ont été conservées.
               </p>
             </FormNotice>
@@ -151,7 +151,7 @@ const titlePrefix = outcome !== undefined ? 'Erreur : ' : isSent ? 'Merci : ' : 
           )}
           {(outcome?.status === 'failed' || outcome?.status === 'unreadable') && (
             <FormNotice tone="error" title="Vos réponses n’ont pas pu être enregistrées.">
-              <p>Un problème technique est survenu de notre côté. Réessayez un peu plus tard.</p>
+              <p>Un problème technique est survenu de mon côté. Réessayez un peu plus tard.</p>
             </FormNotice>
           )}
           <FormErrorSummary errors={errorList} />
