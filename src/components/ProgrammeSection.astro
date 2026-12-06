@@ -11,7 +11,6 @@ import type { Photo } from '../data/photos';
 import type { Programme } from '../data/programmes';
 import { contactNav } from '../data/site';
 import { frenchSpacing } from '../lib/text';
-import ContentText from './ContentText.astro';
 import Icon from './Icon.astro';
 import LinkButton from './LinkButton.astro';
 
@@ -27,8 +26,7 @@ const { audience, programme, photo, tone } = Astro.props;
 const id = audience.id;
 // Side by side, the cards share their rows: as many as the parts the cards hold.
 const hasObjectives = programme.modules.some((module) => module.objective);
-const hasDetails = programme.modules.some((module) => module.details?.length);
-const moduleRows = 3 + Number(hasObjectives) + Number(hasDetails);
+const moduleRows = 3 + Number(hasObjectives);
 ---
 
 <section
@@ -107,21 +105,6 @@ const moduleRows = 3 + Number(hasObjectives) + Number(hasDetails);
                   <li>{frenchSpacing(point)}</li>
                 ))}
               </ul>
-              {module.details && module.details.length > 0 && (
-                <details class="module__details">
-                  <summary>Compétence, prérequis et évaluation</summary>
-                  <dl>
-                    {module.details.map((item) => (
-                      <div>
-                        <dt>{item.term}</dt>
-                        <dd>
-                          <ContentText value={item.value} />
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </details>
-              )}
             </li>
           ))
         }
@@ -227,9 +210,6 @@ const moduleRows = 3 + Number(hasObjectives) + Number(hasDetails);
       grid-row: span 4;
     }
 
-    .modules--rows-5 .module {
-      grid-row: span 5;
-    }
   }
 
   .stake {
@@ -298,24 +278,5 @@ const moduleRows = 3 + Number(hasObjectives) + Number(hasDetails);
 
   .module__points li::marker {
     color: var(--color-accent);
-  }
-
-  /* The browser's own disclosure triangle says the line opens; the padding gives it a
-     tap target of full height. */
-  .module__details summary {
-    padding-block: 0.75rem;
-    color: var(--color-heading);
-    font-weight: var(--weight-semibold);
-    cursor: pointer;
-  }
-
-  .module__details dl {
-    display: grid;
-    gap: var(--space-xs);
-    margin-block-start: var(--space-2xs);
-  }
-
-  .module__details dt {
-    font-weight: var(--weight-semibold);
   }
 </style>

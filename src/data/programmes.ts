@@ -15,8 +15,6 @@ export interface ProgrammeModule {
   /** What participants can do afterwards, when the source gives it. */
   objective?: string;
   points: string[];
-  /** Public information the Qualiopi framework asks for (prerequisites, methods…). */
-  details?: { term: string; value: string }[];
 }
 
 export interface Programme {
@@ -33,8 +31,8 @@ export interface Programme {
   /** A statement from the client's deck, set beside the reasons. */
   quote?: string;
   /**
-   * The three modules of 3 hours, in order. Give an objective or details to all of a
-   * programme's modules or to none: side by side, the cards share their rows.
+   * The three modules of 3 hours, in order. Give an objective to all of a programme's
+   * modules or to none: side by side, the cards share their rows.
    */
   modules: ProgrammeModule[];
 }

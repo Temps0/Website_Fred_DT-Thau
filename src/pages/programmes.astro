@@ -34,15 +34,6 @@ const schoolProgramme: Programme = {
     title: data.title,
     objective: data.objective,
     points: data.topics,
-    // The Qualiopi details that are filled in; prices are not published on the site.
-    details: [
-      { term: 'Compétence acquise', value: data.skill },
-      { term: 'Prérequis', value: data.prerequisites },
-      { term: 'Modalités et délais d’accès', value: data.access },
-      { term: 'Méthodes pédagogiques', value: data.methods },
-      { term: 'Évaluation', value: data.assessment },
-      { term: 'Accessibilité', value: data.accessibility },
-    ].filter((item): item is { term: string; value: string } => Boolean(item.value)),
   })),
 };
 
