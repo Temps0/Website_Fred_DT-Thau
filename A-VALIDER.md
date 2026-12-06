@@ -49,8 +49,12 @@ Politique de confidentialité (`/confidentialite/`) et formulaires :
 - [ ] Qui suis-je : l’histoire du projet (le déclic, le constat, l’envie), le parcours
       du fondateur, ses compétences, ses diplômes et certifications vérifiables.
 - [ ] Un exemple concret par principe de l’approche, tiré d’une formation.
-- [ ] Le contenu des programmes TPE / PME et Collectivités & associations : ils sont
-      présentés « sur devis » en attendant.
+- [ ] Programmes PME et Territoire, repris des présentations du client et resserrés pour
+      le site : les phrases « Pour qui » (« Dirigeants et équipes des TPE et PME du Bassin
+      de Thau »), les trois raisons de s’engager, le nom « CAP TRANSITION Territoire » (la
+      note du client dit « Programme Transition Territoire »).
+- [ ] Pour les modules PME et Territoire : compétence acquise, prérequis, méthodes et
+      évaluation, comme pour les modules étudiants (informations attendues par Qualiopi).
 - [ ] Les questions réelles du questionnaire (celles en ligne sont des exemples) et sa durée
       estimée.
 

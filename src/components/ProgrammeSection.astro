@@ -1,0 +1,321 @@
+---
+/**
+ * One audience and its programme, the same way for all three: who it is for (the audience
+ * as heading, the programme's name and promise, the participants, a photograph of the
+ * sector), why get involved (three reasons), then the three modules of 3 hours side by
+ * side, and a way to talk about it. A full-width chapter of its own colour.
+ */
+import { Picture } from 'astro:assets';
+import type { Audience } from '../data/audiences';
+import type { Photo } from '../data/photos';
+import type { Programme } from '../data/programmes';
+import { contactNav } from '../data/site';
+import { frenchSpacing } from '../lib/text';
+import ContentText from './ContentText.astro';
+import Icon from './Icon.astro';
+import LinkButton from './LinkButton.astro';
+
+interface Props {
+  audience: Audience;
+  programme: Programme;
+  photo: Photo;
+  /** Colour of the chapter: neighbouring chapters must differ clearly in lightness. */
+  tone: 'paper' | 'sage';
+}
+
+const { audience, programme, photo, tone } = Astro.props;
+const id = audience.id;
+// Side by side, the cards share their rows: as many as the parts the cards hold.
+const hasObjectives = programme.modules.some((module) => module.objective);
+const hasDetails = programme.modules.some((module) => module.details?.length);
+const moduleRows = 3 + Number(hasObjectives) + Number(hasDetails);
+---
+
+<section
+  id={id}
+  class:list={['chapter', `chapter--${tone}`, 'programme', `programme--${tone}`]}
+  aria-labelledby={`${id}-title`}
+>
+  <div class="container programme__inner">
+    <header class="programme__head" data-reveal>
+      <div class="programme__intro">
+        <p class="programme__audience-icon"><Icon name={audience.icon} size="l" /></p>
+        <h2 id={`${id}-title`}>{audience.name}</h2>
+        <p class="programme__name">{programme.name}</p>
+        <p class="lead">{frenchSpacing(programme.promise)}</p>
+        <p class="programme__participants">
+          <strong>Pour qui&nbsp;:</strong>
+          {frenchSpacing(programme.participants)}
+        </p>
+      </div>
+      <div class="programme__figure">
+        <Picture
+          formats={['avif', 'webp']}
+          class="programme__photo"
+          src={photo.src}
+          alt={photo.alt}
+          widths={[480, 720, 960]}
+          sizes="(min-width: 56rem) 40vw, 100vw"
+        />
+      </div>
+    </header>
+
+    <section class="programme__block" aria-labelledby={`${id}-stakes-title`}>
+      <h3 id={`${id}-stakes-title`} class="programme__label">{programme.stakesTitle}</h3>
+      {/* biome-ignore lint/a11y/noRedundantRoles: Safari drops list semantics when list-style is none */}
+      <ol class="stakes" role="list" data-reveal>
+        {
+          programme.stakes.map((stake, index) => (
+            <li class:list={['stake', { 'stake--short': !stake.text }]}>
+              <span class="stake__number" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <p class="stake__title">{frenchSpacing(stake.title)}</p>
+              {stake.text && <p>{frenchSpacing(stake.text)}</p>}
+            </li>
+          ))
+        }
+      </ol>
+      {
+        programme.quote && (
+          <blockquote class="programme__quote">
+            <p>{frenchSpacing(programme.quote)}</p>
+          </blockquote>
+        )
+      }
+    </section>
+
+    <section class="programme__block" aria-labelledby={`${id}-modules-title`}>
+      <h3 id={`${id}-modules-title`} class="programme__label">
+        Le programme&nbsp;: {programme.modules.length} modules de 3&nbsp;heures
+      </h3>
+      {/* biome-ignore lint/a11y/noRedundantRoles: Safari drops list semantics when list-style is none */}
+      <ol class:list={['modules', `modules--rows-${moduleRows}`]} role="list" data-reveal>
+        {
+          programme.modules.map((module, index) => (
+            <li class="module">
+              <p class="module__meta">
+                Module {index + 1}
+                <span aria-hidden="true">·</span> 3&nbsp;h
+              </p>
+              <h4 class="module__title">{frenchSpacing(module.title)}</h4>
+              {module.objective && (
+                <p class="module__objective">{frenchSpacing(module.objective)}</p>
+              )}
+              <ul class="module__points">
+                {module.points.map((point) => (
+                  <li>{frenchSpacing(point)}</li>
+                ))}
+              </ul>
+              {module.details && module.details.length > 0 && (
+                <details class="module__details">
+                  <summary>Compétence, prérequis et évaluation</summary>
+                  <dl>
+                    {module.details.map((item) => (
+                      <div>
+                        <dt>{item.term}</dt>
+                        <dd>
+                          <ContentText value={item.value} />
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </details>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <div class="actions">
+      <LinkButton href={contactNav.href}>Échanger sur votre besoin</LinkButton>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Each chapter sets the colour of the module cards that read on it. */
+  .programme--paper {
+    --module-bg: var(--cream-strong);
+  }
+
+  .programme--sage {
+    --module-bg: var(--cream);
+  }
+
+  .programme__inner {
+    display: grid;
+    gap: var(--space-2xl);
+  }
+
+  /* ---- Who it is for -------------------------------------------------------- */
+  .programme__head {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+
+  @media (min-width: 56rem) {
+    .programme__head {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      column-gap: var(--space-2xl);
+    }
+  }
+
+  .programme__intro {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-s);
+  }
+
+  .programme__audience-icon {
+    line-height: 0;
+  }
+
+  /* The programme's name, one step under the audience: the charter's title serif in gold. */
+  .programme__name {
+    color: var(--color-accent-text);
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: var(--weight-medium);
+    line-height: 1.15;
+  }
+
+  .programme__participants {
+    max-width: var(--measure);
+  }
+
+  .programme__photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  /* ---- Reasons and modules ---------------------------------------------------- */
+  .programme__block {
+    display: grid;
+    gap: var(--space-l);
+  }
+
+  .programme__label {
+    font-size: var(--step-3);
+  }
+
+  .stakes,
+  .modules {
+    display: grid;
+    gap: var(--space-l);
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 56rem) {
+    .stakes,
+    .modules {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* Side by side, the cards share their rows (subgrid): the titles, then the lists,
+       start level from one card to the next. */
+    .module {
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+    }
+
+    .modules--rows-4 .module {
+      grid-row: span 4;
+    }
+
+    .modules--rows-5 .module {
+      grid-row: span 5;
+    }
+  }
+
+  .stake {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2xs);
+  }
+
+  .stake__number {
+    color: var(--color-accent-text);
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: var(--weight-medium);
+    line-height: 1;
+  }
+
+  .stake__title {
+    color: var(--color-heading);
+    font-weight: var(--weight-bold);
+  }
+
+  /* A reason without a sentence under it carries the weight on its own: set larger. */
+  .stake--short .stake__title {
+    font-size: var(--step-1);
+  }
+
+  .programme__quote {
+    max-width: 48rem;
+    margin: 0;
+    color: var(--color-heading);
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: var(--weight-medium);
+    line-height: 1.3;
+  }
+
+  /* The three modules as cards of one height, a gold rule on top: a path in three steps. */
+  .module {
+    display: grid;
+    align-content: start;
+    gap: var(--space-s);
+    padding: var(--space-l);
+    border-block-start: 3px solid var(--color-accent);
+    background-color: var(--module-bg);
+  }
+
+  .module__meta {
+    color: var(--color-accent-text);
+    font-size: var(--step--1);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .module__title {
+    font-size: var(--step-1);
+    line-height: 1.25;
+  }
+
+  .module__points {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2xs);
+    padding-inline-start: var(--space-m);
+  }
+
+  .module__points li::marker {
+    color: var(--color-accent);
+  }
+
+  /* The browser's own disclosure triangle says the line opens; the padding gives it a
+     tap target of full height. */
+  .module__details summary {
+    padding-block: 0.75rem;
+    color: var(--color-heading);
+    font-weight: var(--weight-semibold);
+    cursor: pointer;
+  }
+
+  .module__details dl {
+    display: grid;
+    gap: var(--space-xs);
+    margin-block-start: var(--space-2xs);
+  }
+
+  .module__details dt {
+    font-weight: var(--weight-semibold);
+  }
+</style>
