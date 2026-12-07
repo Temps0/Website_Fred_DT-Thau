@@ -1,0 +1,246 @@
+---
+/**
+ * The reasons to get involved, hung on a branch painted in thin ink: a stem that thickens
+ * from a fine tip at the top to a pressed base at the bottom, and for each reason a twig
+ * with two leaves and a bud leading to its text. On wide screens the twigs alternate left
+ * and right of the stem; on a phone they all point right.
+ *
+ * The ink is the heading green, half transparent, its edges roughened by an SVG filter so
+ * it reads as a brush stroke. Each stem segment stretches to the height of its reason, so
+ * the branch stays one stroke whatever the length of the texts. Drawn here, no image file.
+ */
+import type { ProgrammeStake } from '../data/programmes';
+import { frenchSpacing } from '../lib/text';
+
+interface Props {
+  stakes: ProgrammeStake[];
+  /** Unique per page: the id of the brush filter. */
+  filterId: string;
+}
+
+const { stakes, filterId } = Astro.props;
+const count = stakes.length;
+
+/** Stem width at a given step of the branch: a fine tip at the top, the base at the bottom. */
+const widthAt = (step: number) => 1 + (9 * step) / count;
+
+/**
+ * One segment of the stem in a 40 × 100 box, stretched to the reason's height: a filled
+ * stroke from `top` to `bottom` width, swaying gently to one side.
+ */
+function stemPath(index: number) {
+  const top = widthAt(index);
+  const bottom = widthAt(index + 1);
+  const middle = (top + bottom) / 2;
+  const sway = index % 2 === 0 ? 4 : -4;
+  const x = 20 + sway;
+  return [
+    `M${20 - top / 2},0`,
+    `C${x - middle / 2},35 ${x - middle / 2},65 ${20 - bottom / 2},100`,
+    `L${20 + bottom / 2},100`,
+    `C${x + middle / 2},65 ${x + middle / 2},35 ${20 + top / 2},0`,
+    'Z',
+  ].join(' ');
+}
+
+// A twig from the stem (0, 30) rising to its bud, in an 80 × 60 box; leaves along it.
+const twig = 'M0,27 C18,26 38,21 64,12.5 L64.6,14.6 C40,23.5 19,31 0,33.5 Z';
+const leaf = 'M0,0 C8,-7 18,-7.5 27,0 C18,4.5 8,4 0,0 Z';
+---
+
+<div class="ink-branch-wrap">
+<svg class="ink-branch__defs" aria-hidden="true" focusable="false" width="0" height="0">
+  <filter id={filterId} x="-30%" y="-10%" width="160%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="grain" />
+    <feDisplacementMap
+      in="SourceGraphic"
+      in2="grain"
+      scale="2.6"
+      xChannelSelector="R"
+      yChannelSelector="G"
+      result="stroke"
+    />
+    <feGaussianBlur in="stroke" stdDeviation="1.1" result="bleed" />
+    <feComponentTransfer in="bleed" result="halo">
+      <feFuncA type="linear" slope="0.4" />
+    </feComponentTransfer>
+    <feMerge>
+      <feMergeNode in="halo" />
+      <feMergeNode in="stroke" />
+    </feMerge>
+  </filter>
+</svg>
+{/* biome-ignore lint/a11y/noRedundantRoles: Safari drops list semantics when list-style is none */}
+<ol class="ink-branch" role="list">
+  {
+    stakes.map((stake, index) => (
+      <li class:list={['ink-branch__item', index % 2 === 0 ? 'is-left' : 'is-right']}>
+        <span class="ink-branch__wood" aria-hidden="true">
+          <svg
+            class="ink-branch__stem"
+            aria-hidden="true"
+            viewBox="0 0 40 100"
+            preserveAspectRatio="none"
+            focusable="false"
+          >
+            <path d={stemPath(index)} filter={`url(#${filterId})`} />
+          </svg>
+          <svg class="ink-branch__twig" viewBox="0 0 80 60" aria-hidden="true" focusable="false">
+            <g filter={`url(#${filterId})`}>
+              <path d={twig} />
+              <path class="ink-branch__leaf" d={leaf} transform="translate(24 25) rotate(-38)" />
+              <path
+                class="ink-branch__leaf ink-branch__leaf--wash"
+                d={leaf}
+                transform="translate(42 19) rotate(24) scale(0.85)"
+              />
+              <ellipse class="ink-branch__bud" cx="66.5" cy="12.6" rx="2.6" ry="2.2" />
+              <ellipse class="ink-branch__knot" cx="1.5" cy="30.3" rx="3" ry="2.4" />
+            </g>
+          </svg>
+        </span>
+        <div class="ink-branch__text">
+          <p class="ink-branch__title">{frenchSpacing(stake.title)}</p>
+          {stake.text && <p>{frenchSpacing(stake.text)}</p>}
+        </div>
+      </li>
+    ))
+  }
+</ol>
+</div>
+
+<style>
+  .ink-branch {
+    --ink: var(--green-forest);
+    --wood-width: 3rem;
+    --twig-width: 3rem;
+    --stem-width: 2.25rem;
+    display: grid;
+    grid-template-columns: var(--wood-width) minmax(0, 1fr);
+    padding: 0;
+    list-style: none;
+  }
+
+  .ink-branch__defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+
+  /* Each reason is a row; its piece of wood fills the row's height, so the stem is whole. */
+  .ink-branch__item {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+
+  .ink-branch__wood {
+    position: relative;
+    grid-column: 1;
+  }
+
+  .ink-branch__stem {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(50% - var(--stem-width) / 2);
+    width: var(--stem-width);
+    height: 100%;
+    overflow: visible;
+    fill: var(--ink);
+    opacity: 0.55;
+  }
+
+  /* The twig starts on the stem and reaches toward the reason's title. */
+  .ink-branch__twig {
+    position: absolute;
+    inset-block-start: calc(var(--twig-width) * -0.22);
+    inset-inline-start: 50%;
+    width: var(--twig-width);
+    height: auto;
+    overflow: visible;
+    fill: var(--ink);
+    opacity: 0.6;
+  }
+
+  .ink-branch__leaf {
+    opacity: 0.8;
+  }
+
+  .ink-branch__leaf--wash {
+    opacity: 0.45;
+  }
+
+  .ink-branch__bud {
+    opacity: 0.9;
+  }
+
+  .ink-branch__knot {
+    opacity: 0.7;
+  }
+
+  .ink-branch__text {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3xs);
+    grid-column: 2;
+    max-width: 34rem;
+    padding-block-end: var(--space-xl);
+    padding-inline-start: var(--space-m);
+  }
+
+  .ink-branch__item:last-child .ink-branch__text {
+    padding-block-end: var(--space-s);
+  }
+
+  .ink-branch__title {
+    color: var(--color-heading);
+    font-size: var(--step-1);
+    font-weight: var(--weight-bold);
+    line-height: 1.25;
+  }
+
+  .ink-branch__text p:not(.ink-branch__title) {
+    color: var(--color-text-muted);
+  }
+
+  /*
+   * Wide screens: the stem in the middle, the twigs and their reasons alternating left and
+   * right, as leaves along a branch. Texts on the left align to the stem.
+   */
+  @media (min-width: 56rem) {
+    .ink-branch {
+      --wood-width: 9rem;
+      --twig-width: 5.5rem;
+      --stem-width: 3rem;
+      grid-template-columns: minmax(0, 1fr) var(--wood-width) minmax(0, 1fr);
+    }
+
+    .ink-branch__wood {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .ink-branch__text {
+      grid-row: 1;
+      padding-inline: var(--space-m);
+    }
+
+    .is-left .ink-branch__text {
+      grid-column: 1;
+      justify-self: end;
+      text-align: end;
+    }
+
+    .is-right .ink-branch__text {
+      grid-column: 3;
+    }
+
+    /* A twig on the left is the right one turned over. */
+    .is-left .ink-branch__twig {
+      inset-inline-start: auto;
+      inset-inline-end: 50%;
+      transform: scaleX(-1);
+    }
+  }
+</style>
