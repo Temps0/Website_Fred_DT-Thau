@@ -123,12 +123,14 @@ const moduleRows = 3 + Number(hasObjectives);
   .programme--paper {
     --badge-bg: var(--green-deep);
     --badge-ink: var(--cream);
+    --stakes-bg: color-mix(in srgb, var(--sage) 28%, var(--cream));
   }
 
   .programme--sage {
     --badge-bg: color-mix(in srgb, var(--sage) 25%, var(--cream));
     --badge-ink: var(--green-forest);
     --badge-edge: var(--green-forest);
+    --stakes-bg: color-mix(in srgb, var(--sage) 25%, var(--cream));
   }
 
   .programme__inner {
@@ -215,10 +217,18 @@ const moduleRows = 3 + Number(hasObjectives);
     object-fit: cover;
   }
 
-  /* ---- Why get involved: the reasons hung on a branch of ink, on the chapter itself ---- */
+  /*
+   * ---- Why get involved: the reasons hung on a branch of ink ----------------------
+   * On a pale ground a shade lighter than the chapter, cut as the programme's leaf: two
+   * corners barely rounded, two wide.
+   */
   .stakes-panel {
     display: grid;
-    gap: var(--space-l);
+    gap: var(--space-2xl);
+    padding: clamp(2rem, 1.25rem + 3vw, 4rem) clamp(1.25rem, 0.5rem + 3vw, 4rem);
+    border: 1px solid color-mix(in srgb, var(--green-forest) 12%, transparent);
+    border-radius: var(--radius-block) 2.5rem;
+    background-color: var(--stakes-bg);
   }
 
   .stakes-panel__title {

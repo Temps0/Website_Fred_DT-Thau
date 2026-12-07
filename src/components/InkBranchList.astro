@@ -115,9 +115,11 @@ const leaf = 'M0,0 C8,-7 18,-7.5 27,0 C18,4.5 8,4 0,0 Z';
     --wood-width: 3rem;
     --twig-width: 3rem;
     --stem-width: 2.25rem;
+    /* How far the tip rises above the first reason, and the base sinks below the last. */
+    --stem-reach: var(--space-l);
     display: grid;
     grid-template-columns: var(--wood-width) minmax(0, 1fr);
-    padding: 0;
+    padding: var(--stem-reach) 0;
     list-style: none;
   }
 
@@ -149,6 +151,21 @@ const leaf = 'M0,0 C8,-7 18,-7.5 27,0 C18,4.5 8,4 0,0 Z';
     overflow: visible;
     fill: var(--ink);
     opacity: 0.55;
+  }
+
+  /* The stem runs on past the reasons at both ends: a fine tip above, its base below. */
+  .ink-branch__item:first-child .ink-branch__stem {
+    inset-block-start: calc(var(--stem-reach) * -1);
+    height: calc(100% + var(--stem-reach));
+  }
+
+  .ink-branch__item:last-child .ink-branch__stem {
+    inset-block-end: calc(var(--stem-reach) * -1);
+    height: calc(100% + var(--stem-reach));
+  }
+
+  .ink-branch__item:only-child .ink-branch__stem {
+    height: calc(100% + var(--stem-reach) * 2);
   }
 
   /* The twig starts on the stem and reaches toward the reason's title. */
@@ -190,7 +207,7 @@ const leaf = 'M0,0 C8,-7 18,-7.5 27,0 C18,4.5 8,4 0,0 Z';
   }
 
   .ink-branch__item:last-child .ink-branch__text {
-    padding-block-end: var(--space-s);
+    padding-block-end: 0;
   }
 
   .ink-branch__title {
