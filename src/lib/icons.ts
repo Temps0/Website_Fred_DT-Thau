@@ -4,6 +4,7 @@
  */
 import briefcase from 'lucide-static/icons/briefcase.svg?raw';
 import check from 'lucide-static/icons/check.svg?raw';
+import clock from 'lucide-static/icons/clock.svg?raw';
 import doorOpen from 'lucide-static/icons/door-open.svg?raw';
 import factory from 'lucide-static/icons/factory.svg?raw';
 import footprints from 'lucide-static/icons/footprints.svg?raw';
@@ -21,6 +22,7 @@ import users from 'lucide-static/icons/users.svg?raw';
 export const icons = {
   briefcase,
   check,
+  clock,
   'door-open': doorOpen,
   factory,
   footprints,

@@ -2,6 +2,7 @@
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
 import ProgrammeSection from '../components/ProgrammeSection.astro';
+import SectionIndicator from '../components/SectionIndicator.astro';
 import ToComplete from '../components/ToComplete.astro';
 import { type Audience, audiences, modalities } from '../data/audiences';
 import { studentProgramme } from '../data/cap-transition-etudiants';
@@ -34,15 +35,6 @@ const schoolProgramme: Programme = {
     title: data.title,
     objective: data.objective,
     points: data.topics,
-    // The Qualiopi details that are filled in; prices are not published on the site.
-    details: [
-      { term: 'Compétence acquise', value: data.skill },
-      { term: 'Prérequis', value: data.prerequisites },
-      { term: 'Modalités et délais d’accès', value: data.access },
-      { term: 'Méthodes pédagogiques', value: data.methods },
-      { term: 'Évaluation', value: data.assessment },
-      { term: 'Accessibilité', value: data.accessibility },
-    ].filter((item): item is { term: string; value: string } => Boolean(item.value)),
   })),
 };
 
@@ -52,6 +44,7 @@ const sections = [
   { programme: pmeProgramme, photo: photos.oysterTables, tone: 'sage' },
   { programme: territoryProgramme, photo: photos.lido, tone: 'paper' },
 ] as const;
+const sectionAudiences = sections.map(({ programme }) => audience(programme.audienceId));
 ---
 
 <BaseLayout
@@ -87,17 +80,14 @@ const sections = [
       {/* biome-ignore lint/a11y/noRedundantRoles: Safari drops list semantics when list-style is none */}
       <ul role="list">
         {
-          sections.map(({ programme }) => {
-            const item = audience(programme.audienceId);
-            return (
-              <li>
-                <a class="audience-picker__link" href={`#${item.id}`}>
-                  <Icon name={item.icon} />
-                  <span>{item.name}</span>
-                </a>
-              </li>
-            );
-          })
+          sectionAudiences.map((item) => (
+            <li>
+              <a class="audience-picker__link" href={`#${item.id}`}>
+                <Icon name={item.icon} />
+                <span>{item.name}</span>
+              </a>
+            </li>
+          ))
         }
       </ul>
     </nav>
@@ -113,6 +103,8 @@ const sections = [
       />
     ))
   }
+
+  <SectionIndicator audiences={sectionAudiences} />
 </BaseLayout>
 
 <style>
@@ -130,7 +122,8 @@ const sections = [
     gap: var(--space-2xs);
   }
 
-  /* Three ways into the page, one per audience: buttons of the deep green field. */
+  /* Three ways into the page, one per audience: light sage buttons that stand out on the
+     deep green field. */
   .audience-picker ul {
     display: flex;
     flex-wrap: wrap;
@@ -146,18 +139,18 @@ const sections = [
     min-height: var(--tap-min);
     padding: var(--space-2xs) var(--space-s);
     border-radius: var(--radius-control);
-    background-color: var(--green-deep-raised);
-    color: var(--color-on-dark);
+    background-color: var(--sage);
+    color: var(--green-forest);
     font-weight: var(--weight-semibold);
     text-decoration: none;
     transition: background-color var(--duration-base) var(--ease-out);
   }
 
   .audience-picker__link:hover {
-    background-color: var(--green-deep-lit);
+    background-color: var(--cream);
   }
 
   .audience-picker__link :global(.icon) {
-    color: var(--color-accent-on-dark);
+    color: var(--green-forest);
   }
 </style>

@@ -53,8 +53,11 @@ Politique de confidentialité (`/confidentialite/`) et formulaires :
       le site : les phrases « Pour qui » (« Dirigeants et équipes des TPE et PME du Bassin
       de Thau »), les trois raisons de s’engager, le nom « CAP TRANSITION Territoire » (la
       note du client dit « Programme Transition Territoire »).
-- [ ] Pour les modules PME et Territoire : compétence acquise, prérequis, méthodes et
-      évaluation, comme pour les modules étudiants (informations attendues par Qualiopi).
+- [ ] Informations Qualiopi des modules (compétence acquise, prérequis, modalités et délais
+      d’accès, méthodes, évaluation, accessibilité) : retirées de la page Programmes à la
+      demande du client. Qualiopi demande qu’elles soient accessibles au public : prévoir
+      un autre support (fiche programme téléchargeable, page dédiée) avant la
+      certification. Elles restent à rédiger pour les modules PME et Territoire.
 - [ ] Les questions réelles du questionnaire (celles en ligne sont des exemples) et sa durée
       estimée.
 

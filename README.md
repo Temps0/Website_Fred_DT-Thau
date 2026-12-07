@@ -55,13 +55,13 @@ puis les trois modules de 3 heures.
   dans `src/content/modules/`, affichés dans l’ordre de `order`.
 - **Publics et modalités** (présentiel, inter/intra) : `src/data/audiences.ts`.
 
-| Champ d’un module                                                            | Contenu                                                                                     |
-| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `title`, `objective`, `skill`                                                | obligatoires ; `skill` est la « compétence acquise »                                        |
-| `theme`, `verb`, `pathStep`, `tagline`, `icon`, `duration`                   | obligatoires mais non affichés pour l’instant (chaque carte indique « 3 h »)                |
-| `topics`                                                                     | liste des points du programme                                                               |
-| `order`                                                                      | position dans le parcours (croissante)                                                      |
-| `prerequisites`, `access`, `price`, `methods`, `assessment`, `accessibility` | facultatifs : informations exigées par Qualiopi, affichées seulement si elles sont remplies |
+| Champ d’un module                                                            | Contenu                                                                    |
+| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `title`, `objective`                                                         | obligatoires, affichés                                                     |
+| `skill`, `theme`, `verb`, `pathStep`, `tagline`, `icon`, `duration`          | obligatoires mais non affichés ; `skill` est la « compétence acquise »     |
+| `topics`                                                                     | liste des points du programme                                              |
+| `order`                                                                      | position dans le parcours (croissante)                                     |
+| `prerequisites`, `access`, `price`, `methods`, `assessment`, `accessibility` | facultatifs : informations exigées par Qualiopi, non affichées sur le site |
 
 Le champ `price` n’est pas publié : les prix ne figurent pas sur le site.
 
