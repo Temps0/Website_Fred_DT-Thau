@@ -294,10 +294,11 @@ const twigPose = (index: number) => {
   }
 
   /*
-   * Wide screens: the stem in the middle, the twigs and their reasons alternating left and
-   * right, as leaves along a branch. Each side's column is as wide as its widest reason
-   * (34rem at most) and the whole is centred: the reasons of a side share one left edge,
-   * the widest of the left reaches its twig.
+   * Wide screens: the twigs and their reasons alternate left and right of the stem, as
+   * leaves along a branch. Each side's column is as wide as its widest reason (34rem at
+   * most) and the grid is centred, not the stem, which sits a little off the middle when
+   * one side is wider: the reasons of a side share one left edge, and the widest of the
+   * left reaches its twig.
    */
   @media (min-width: 56rem) {
     .ink-branch {
