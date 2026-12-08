@@ -26,6 +26,9 @@ const count = stakes.length;
 /** Stem width at a given step of the branch: a fine tip at the top, the base at the bottom. */
 const widthAt = (step: number) => 1 + (9 * step) / count;
 
+/** Which way a stem segment bows: one way, then the other, down the branch. */
+const swayOf = (index: number) => (index % 2 === 0 ? 4 : -4);
+
 /**
  * One segment of the stem in a 40 × 100 box, stretched to the reason's height: a filled
  * stroke from `top` to `bottom` width, swaying gently to one side. Inner ends run a little
@@ -33,8 +36,6 @@ const widthAt = (step: number) => 1 + (9 * step) / count;
  * the overlap, in the same solid ink, closes the seam unseen. The first segment swells
  * quickly below its fine tip, so the top twig leaves a stem as thick as the others do.
  */
-const swayOf = (index: number) => (index % 2 === 0 ? 4 : -4);
-
 function stemPath(index: number) {
   const top = widthAt(index);
   const bottom = widthAt(index + 1);
@@ -226,6 +227,7 @@ const twigPose = (index: number) => {
     inset-block: 0;
     inset-inline-start: calc(50% - var(--stem-width) / 2);
     width: var(--stem-width);
+    /* Needed despite the insets: without it an svg keeps its viewBox's proportions. */
     height: 100%;
     overflow: visible;
     fill: var(--ink-stroke);
