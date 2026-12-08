@@ -7,6 +7,7 @@ import FormNotice from '../components/FormNotice.astro';
 import Icon from '../components/Icon.astro';
 import LinkButton from '../components/LinkButton.astro';
 import PageHero from '../components/PageHero.astro';
+import RequiredMark from '../components/RequiredMark.astro';
 import SpamTrap from '../components/SpamTrap.astro';
 import SurveyQuestion from '../components/SurveyQuestion.astro';
 import TextField from '../components/TextField.astro';
@@ -130,7 +131,10 @@ const titlePrefix = outcome !== undefined ? 'Erreur : ' : isSent ? 'Merci : ' : 
               </p>
             </div>
             <p class="survey-index__progress" data-survey-progress hidden></p>
-            <p>Les questions marquées «&nbsp;obligatoire&nbsp;» doivent être remplies.</p>
+            <p>
+              Les questions marquées d’un astérisque
+              <RequiredMark decorative /> doivent être remplies.
+            </p>
           </nav>
         )
       }

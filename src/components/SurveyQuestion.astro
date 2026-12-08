@@ -7,6 +7,7 @@
 
 import { questionFieldId, type SurveyAnswer, type SurveyQuestion } from '../lib/survey';
 import { frenchSpacing } from '../lib/text';
+import RequiredMark from './RequiredMark.astro';
 
 interface Props {
   question: SurveyQuestion;
@@ -22,7 +23,6 @@ const describedBy = [helpId, errorId].filter(Boolean).join(' ') || undefined;
 const invalid = error ? 'true' : undefined;
 const label = frenchSpacing(question.label);
 const help = question.help ? frenchSpacing(question.help) : undefined;
-const requiredMark = question.required ? ' (obligatoire)' : '';
 
 const isChecked = (option: string) =>
   Array.isArray(value) ? value.includes(option) : value === option;
@@ -47,7 +47,7 @@ const scaleSteps =
     <div class:list={['question', { 'question--invalid': error }]}>
       <label class="question__label" for={fieldId}>
         {label}
-        {requiredMark}
+        {question.required && <RequiredMark />}
       </label>
       {help && (
         <p class="question__help" id={helpId}>
@@ -93,7 +93,7 @@ const scaleSteps =
     >
       <legend class="question__label">
         {label}
-        {requiredMark}
+        {question.required && <RequiredMark />}
       </legend>
       {help && (
         <p class="question__help" id={helpId}>
@@ -133,7 +133,7 @@ const scaleSteps =
     >
       <legend class="question__label">
         {label}
-        {requiredMark}
+        {question.required && <RequiredMark />}
       </legend>
       {help && (
         <p class="question__help" id={helpId}>
