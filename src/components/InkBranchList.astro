@@ -30,22 +30,25 @@ const widthAt = (step: number) => 1 + (9 * step) / count;
  * One segment of the stem in a 40 × 100 box, stretched to the reason's height: a filled
  * stroke from `top` to `bottom` width, swaying gently to one side. Inner ends run a little
  * past the box into the neighbouring segment: the brush filter frays a straight cut, and
- * the overlap, in the same solid ink, closes the seam unseen.
+ * the overlap, in the same solid ink, closes the seam unseen. The first segment swells
+ * quickly below its fine tip, so the top twig leaves a stem as thick as the others do.
  */
 const swayOf = (index: number) => (index % 2 === 0 ? 4 : -4);
 
 function stemPath(index: number) {
   const top = widthAt(index);
   const bottom = widthAt(index + 1);
-  const middle = (top + bottom) / 2;
+  const middle = index === 0 ? bottom : (top + bottom) / 2;
+  // Where the curves pull: high on the first segment, so it is full just below its tip.
+  const [upper, lower] = index === 0 ? [6, 18] : [35, 65];
   const x = 20 + swayOf(index);
   const start = index > 0 ? -3 : 0;
   const end = index < count - 1 ? 103 : 100;
   return [
     `M${20 - top / 2},${start}`,
-    `C${x - middle / 2},35 ${x - middle / 2},65 ${20 - bottom / 2},${end}`,
+    `C${x - middle / 2},${upper} ${x - middle / 2},${lower} ${20 - bottom / 2},${end}`,
     `L${20 + bottom / 2},${end}`,
-    `C${x + middle / 2},65 ${x + middle / 2},35 ${20 + top / 2},${start}`,
+    `C${x + middle / 2},${lower} ${x + middle / 2},${upper} ${20 + top / 2},${start}`,
     'Z',
   ].join(' ');
 }
