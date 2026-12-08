@@ -59,7 +59,7 @@ export interface NavItem {
 export const mainNav: NavItem[] = [
   { href: '/programmes/', label: 'Programmes' },
   { href: '/approche/', label: 'Mon approche' },
-  { href: '/qui-suis-je/', label: 'Qui suis-je\u00a0?' },
+  { href: '/approche/#qui-suis-je', label: 'Qui suis-je\u00a0?' },
 ];
 
 export const contactNav: NavItem = { href: '/contact/', label: 'Contact' };

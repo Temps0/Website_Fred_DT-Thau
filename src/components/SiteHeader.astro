@@ -102,6 +102,11 @@ const isCurrent = (href: string) => currentPath === href || currentPath === href
       }
     });
 
+    // A link to a part of the current page ("Qui suis-je ?" on the approach page) loads no
+    // new page: the menu closes itself so the part it leads to is not hidden under it.
+    nav.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('a')) setOpen(false);
+    });
     // The menu closes when the visitor clicks or tabs anywhere else on the page.
     document.addEventListener('click', (event) => {
       if (nav.hasAttribute('data-open') && !nav.contains(event.target as Node)) {
