@@ -3,10 +3,10 @@
  * imported here end up in the build: add an import to use a new one.
  */
 import briefcase from 'lucide-static/icons/briefcase.svg?raw';
+import buildingComplex from 'lucide-static/icons/building-complex.svg?raw';
 import check from 'lucide-static/icons/check.svg?raw';
 import clock from 'lucide-static/icons/clock.svg?raw';
 import doorOpen from 'lucide-static/icons/door-open.svg?raw';
-import factory from 'lucide-static/icons/factory.svg?raw';
 import footprints from 'lucide-static/icons/footprints.svg?raw';
 import graduationCap from 'lucide-static/icons/graduation-cap.svg?raw';
 import handshake from 'lucide-static/icons/handshake.svg?raw';
@@ -21,10 +21,10 @@ import usersRoundCollaboration from 'lucide-static/icons/users-round-collaborati
 
 export const icons = {
   briefcase,
+  'building-complex': buildingComplex,
   check,
   clock,
   'door-open': doorOpen,
-  factory,
   footprints,
   'graduation-cap': graduationCap,
   handshake,
