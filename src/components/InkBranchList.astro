@@ -293,7 +293,9 @@ const twigPose = (index: number) => {
 
   /*
    * Wide screens: the stem in the middle, the twigs and their reasons alternating left and
-   * right, as leaves along a branch. Reasons on the left stand against the stem.
+   * right, as leaves along a branch. Each side's column is as wide as its widest reason
+   * (34rem at most) and the whole is centred: the reasons of a side share one left edge,
+   * the widest of the left reaches its twig.
    */
   @media (min-width: 56rem) {
     .ink-branch {
@@ -304,7 +306,8 @@ const twigPose = (index: number) => {
     }
 
     .ink-branch__list {
-      grid-template-columns: minmax(0, 1fr) var(--wood-width) minmax(0, 1fr);
+      grid-template-columns: fit-content(34rem) var(--wood-width) fit-content(34rem);
+      justify-content: center;
     }
 
     .ink-branch__wood {
@@ -317,11 +320,8 @@ const twigPose = (index: number) => {
       padding-inline: var(--text-gap);
     }
 
-    /* The block stands against the stem; inside it, title and text keep a straight left
-       edge to read. */
     .is-left .ink-branch__text {
       grid-column: 1;
-      justify-self: end;
     }
 
     .is-right .ink-branch__text {
