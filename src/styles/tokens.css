@@ -87,6 +87,7 @@
   --radius-field: 2px; /* form fields, and the notices that stand beside them */
   --radius-control: 0.5rem; /* buttons, and the controls drawn as buttons */
   --radius-block: 0.75rem; /* the outer corners of a block read as one shape: the path */
+  --radius-panel: 1.5rem; /* a panel set on a chapter: the reasons to get involved */
   --border-width: 1px;
 
   /* ---- Layers ------------------------------------------------------------ */

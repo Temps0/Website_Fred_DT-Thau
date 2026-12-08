@@ -1,0 +1,341 @@
+---
+/**
+ * The reasons to get involved, hung on a branch painted in thin ink: a stem that thickens
+ * from a fine tip at the top to a pressed base at the bottom, and for each reason a leafy
+ * twig whose point faces its title. On wide screens the twigs alternate left and right of
+ * the stem; on a phone they all point right.
+ *
+ * The ink is the heading green thinned with the ground it lies on (--ink-ground, cream by
+ * default): a solid colour rather than a transparency, so where twig meets stem, or one
+ * piece of stem the next, nothing doubles up and the branch reads as one stroke. Its edges
+ * are roughened by an SVG filter so it reads as a brush stroke. Each stem segment stretches
+ * to the height of its reason, whatever the length of the texts. Drawn here, no image file.
+ */
+import type { ProgrammeStake } from '../data/programmes';
+import { frenchSpacing } from '../lib/text';
+
+interface Props {
+  stakes: ProgrammeStake[];
+  /** Unique per page: the id of the brush filter. */
+  filterId: string;
+}
+
+const { stakes, filterId } = Astro.props;
+const count = stakes.length;
+
+/** Stem width at a given step of the branch: a fine tip at the top, the base at the bottom. */
+const widthAt = (step: number) => 1 + (9 * step) / count;
+
+/** Which way a stem segment bows: one way, then the other, down the branch. */
+const swayOf = (index: number) => (index % 2 === 0 ? 4 : -4);
+
+/**
+ * One segment of the stem in a 40 × 100 box, stretched to the reason's height: a filled
+ * stroke from `top` to `bottom` width, swaying gently to one side. Inner ends run a little
+ * past the box into the neighbouring segment: the brush filter frays a straight cut, and
+ * the overlap, in the same solid ink, closes the seam unseen. The first segment swells
+ * quickly below its fine tip, so the top twig leaves a stem as thick as the others do.
+ */
+function stemPath(index: number) {
+  const top = widthAt(index);
+  const bottom = widthAt(index + 1);
+  const middle = index === 0 ? bottom : (top + bottom) / 2;
+  // Where the curves pull: high on the first segment, so it is full just below its tip.
+  const [upper, lower] = index === 0 ? [6, 18] : [35, 65];
+  const x = 20 + swayOf(index);
+  const start = index > 0 ? -3 : 0;
+  const end = index < count - 1 ? 103 : 100;
+  return [
+    `M${20 - top / 2},${start}`,
+    `C${x - middle / 2},${upper} ${x - middle / 2},${lower} ${20 - bottom / 2},${end}`,
+    `L${20 + bottom / 2},${end}`,
+    `C${x + middle / 2},${lower} ${x + middle / 2},${upper} ${20 + top / 2},${start}`,
+    'Z',
+  ].join(' ');
+}
+
+/*
+ * A twig in a 100 × 40 box, leaving the stem at (0, 30). It rises from the stem at a slant,
+ * as a branch grows, its underside curving down into the stem (the crotch), then levels out
+ * and lifts to a fine point at (96, 20.6), which faces the reason's title. Some carry a
+ * sprig rising from them. Leaves are long and pointed, as a brush lays them in one touch.
+ */
+const twig = [
+  'M-1.5,25 C2,26 6,25 11,22.6 C14,21.2 16,20.6 19,20',
+  'C30,18 42,17.6 52,17.8 C68,18.2 82,19.4 96,20.6',
+  'C82,21.2 68,21.6 52,21.7 C42,21.8 30,22.4 21,24.6',
+  'C13,26.8 7,30.5 3,34 C1.5,35.4 0,37 -1.5,39 Z',
+].join(' ');
+const sprig = 'M28.5,19.5 C33,14.5 38,10 46,6 C39.5,11.8 35.5,16 32.5,20.5 Z';
+const leaf = 'M0,0 C8,-5 20,-6.4 40,-1.4 C21,3.4 9,4.4 0,0 Z';
+
+/**
+ * No two neighbouring twigs alike, as a brush would paint them: each turns by its own small
+ * angle and carries its own leaves, dark ones and paler washes, with or without a sprig.
+ */
+const twigShapes = [
+  {
+    turn: 0,
+    size: 1,
+    sprig: true,
+    leaves: [
+      { wash: false, at: 'translate(45 6.8) rotate(-22) scale(0.75)' },
+      { wash: true, at: 'translate(58 19.2) rotate(28) scale(0.9)' },
+      { wash: false, at: 'translate(72 19.6) rotate(-30) scale(0.7)' },
+    ],
+  },
+  {
+    turn: 2,
+    size: 0.95,
+    sprig: false,
+    leaves: [
+      { wash: false, at: 'translate(22 23) rotate(-40) scale(0.85)' },
+      { wash: true, at: 'translate(44 19) rotate(34) scale(0.9)' },
+      { wash: false, at: 'translate(66 18.6) rotate(-26) scale(0.75)' },
+      { wash: true, at: 'translate(80 19.6) rotate(20) scale(0.45)' },
+    ],
+  },
+  {
+    turn: -1.5,
+    size: 0.98,
+    sprig: true,
+    leaves: [
+      { wash: false, at: 'translate(45 6.8) rotate(-12) scale(0.8)' },
+      { wash: true, at: 'translate(44 7.4) rotate(-58) scale(0.6)' },
+      { wash: false, at: 'translate(64 19) rotate(30) scale(0.8)' },
+    ],
+  },
+];
+
+const shapeOf = (index: number) => twigShapes[index % twigShapes.length];
+
+/** The twig's turn and length, about the point where it leaves the stem. */
+const twigPose = (index: number) => {
+  const { turn, size } = shapeOf(index);
+  return `rotate(${turn} 0 30) translate(0 30) scale(${size}) translate(0 -30)`;
+};
+---
+
+{/* One root holding the brush and the list, so the section's entrance moves them as one. */}
+<div class="ink-branch">
+  <svg class="ink-branch__defs" aria-hidden="true" focusable="false" width="0" height="0">
+    <filter id={filterId} x="-30%" y="-10%" width="160%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="grain" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="grain"
+        scale="2.6"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="stroke"
+      />
+      <feGaussianBlur in="stroke" stdDeviation="1.1" result="bleed" />
+      <feComponentTransfer in="bleed" result="halo">
+        <feFuncA type="linear" slope="0.4" />
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="halo" />
+        <feMergeNode in="stroke" />
+      </feMerge>
+    </filter>
+  </svg>
+  {/* biome-ignore lint/a11y/noRedundantRoles: Safari drops list semantics when list-style is none */}
+  <ol class="ink-branch__list" role="list">
+    {
+      stakes.map((stake, index) => (
+        <li class:list={['ink-branch__item', index % 2 === 0 ? 'is-left' : 'is-right']}>
+          <span class="ink-branch__wood" aria-hidden="true">
+            <svg
+              class="ink-branch__stem"
+              aria-hidden="true"
+              viewBox="0 0 40 100"
+              preserveAspectRatio="none"
+              focusable="false"
+            >
+              <path d={stemPath(index)} filter={`url(#${filterId})`} />
+            </svg>
+            <svg class="ink-branch__twig" viewBox="0 0 100 40" aria-hidden="true" focusable="false">
+              <g filter={`url(#${filterId})`} transform={twigPose(index)}>
+                {shapeOf(index).leaves.map(({ wash, at }) => (
+                  <path
+                    class:list={['ink-branch__leaf', { 'ink-branch__leaf--wash': wash }]}
+                    d={leaf}
+                    transform={at}
+                  />
+                ))}
+                {shapeOf(index).sprig && <path d={sprig} />}
+                <path d={twig} />
+              </g>
+            </svg>
+          </span>
+          <div class="ink-branch__text">
+            <p class="ink-branch__title">{frenchSpacing(stake.title)}</p>
+            {stake.text && <p>{frenchSpacing(stake.text)}</p>}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<style>
+  .ink-branch {
+    --ink: var(--green-forest);
+    /* The ink thinned on its ground: the stroke, the dark leaves, the pale washes. */
+    --ink-stroke: color-mix(in srgb, var(--ink) 55%, var(--ink-ground, var(--cream)));
+    --ink-leaf: color-mix(in srgb, var(--ink) 50%, var(--ink-ground, var(--cream)));
+    --ink-wash: color-mix(in srgb, var(--ink) 24%, var(--ink-ground, var(--cream)));
+    --wood-width: 3.5rem;
+    /* Between the stem's column and the reason's text. */
+    --text-gap: 1.25rem;
+    /* How far the twig reaches past the stem's column: short of the text, a breath apart. */
+    --twig-reach: 0.65rem;
+    --twig-width: calc(var(--wood-width) / 2 + var(--twig-reach));
+    --stem-width: 2.25rem;
+    /* How far the tip rises above the first reason, and the base sinks below the last. */
+    --stem-reach: var(--space-l);
+  }
+
+  .ink-branch__list {
+    display: grid;
+    grid-template-columns: var(--wood-width) minmax(0, 1fr);
+    padding: var(--stem-reach) 0;
+    list-style: none;
+  }
+
+  .ink-branch__defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+
+  /* Each reason is a row; its piece of wood fills the row's height, so the stem is whole. */
+  .ink-branch__item {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+
+  .ink-branch__wood {
+    position: relative;
+    grid-column: 1;
+  }
+
+  .ink-branch__stem {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(50% - var(--stem-width) / 2);
+    width: var(--stem-width);
+    /* Needed despite the insets: without it an svg keeps its viewBox's proportions. */
+    height: 100%;
+    overflow: visible;
+    fill: var(--ink-stroke);
+  }
+
+  /* The stem runs on past the reasons at both ends: a fine tip above, its base below. */
+  .ink-branch__item:first-child .ink-branch__stem {
+    inset-block-start: calc(var(--stem-reach) * -1);
+    height: calc(100% + var(--stem-reach));
+  }
+
+  .ink-branch__item:last-child .ink-branch__stem {
+    inset-block-end: calc(var(--stem-reach) * -1);
+    height: calc(100% + var(--stem-reach));
+  }
+
+  .ink-branch__item:only-child .ink-branch__stem {
+    height: calc(100% + var(--stem-reach) * 2);
+  }
+
+  /* The twig starts on the stem; its point sits a little below the middle of the reason's
+     title (the first line, of --step-1 type), which starts level with the row's top. */
+  .ink-branch__twig {
+    position: absolute;
+    inset-block-start: calc(var(--step-1) * 0.85 - var(--twig-width) * 0.206);
+    inset-inline-start: 50%;
+    width: var(--twig-width);
+    height: auto;
+    overflow: visible;
+    fill: var(--ink-stroke);
+  }
+
+  .ink-branch__leaf {
+    fill: var(--ink-leaf);
+  }
+
+  .ink-branch__leaf--wash {
+    fill: var(--ink-wash);
+  }
+
+  .ink-branch__text {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3xs);
+    grid-column: 2;
+    max-width: 34rem;
+    padding-block-end: var(--space-xl);
+    padding-inline-start: var(--text-gap);
+  }
+
+  .ink-branch__item:last-child .ink-branch__text {
+    padding-block-end: 0;
+  }
+
+  .ink-branch__title {
+    color: var(--color-heading);
+    font-size: var(--step-1);
+    font-weight: var(--weight-bold);
+    line-height: 1.25;
+  }
+
+  .ink-branch__text p:not(.ink-branch__title) {
+    color: var(--color-text-muted);
+  }
+
+  /*
+   * Wide screens: the twigs and their reasons alternate left and right of the stem, as
+   * leaves along a branch. Each side's column is as wide as its widest reason (34rem at
+   * most) and the grid is centred, not the stem, which sits a little off the middle when
+   * one side is wider: the reasons of a side share one left edge, and the widest of the
+   * left reaches its twig.
+   */
+  @media (min-width: 56rem) {
+    .ink-branch {
+      --wood-width: 9rem;
+      --text-gap: var(--space-l);
+      --twig-reach: 1.15rem;
+      --stem-width: 3rem;
+    }
+
+    .ink-branch__list {
+      grid-template-columns: fit-content(34rem) var(--wood-width) fit-content(34rem);
+      justify-content: center;
+    }
+
+    .ink-branch__wood {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .ink-branch__text {
+      grid-row: 1;
+      padding-inline: var(--text-gap);
+    }
+
+    .is-left .ink-branch__text {
+      grid-column: 1;
+    }
+
+    .is-right .ink-branch__text {
+      grid-column: 3;
+    }
+
+    /* A twig on the left is the right one turned over. */
+    .is-left .ink-branch__twig {
+      inset-inline-start: auto;
+      inset-inline-end: 50%;
+      transform: scaleX(-1);
+    }
+  }
+</style>

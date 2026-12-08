@@ -2,9 +2,9 @@
 /**
  * One audience and its programme, the same way for all three: the programme's name on a
  * leaf-shaped badge, the audience as heading with its pictogram, the promise and the
- * participants beside a photograph of the sector; then the reasons to get involved on a
- * deep green panel of their own, the three modules of 3 hours as notes pinned side by
- * side, and a way to talk about it. A full-width chapter of its own colour.
+ * participants beside a photograph of the sector; then the reasons to get involved hung on
+ * a branch drawn in ink, the three modules of 3 hours as notes pinned side by side, and a
+ * way to talk about it. A full-width chapter of its own colour.
  */
 import { Picture } from 'astro:assets';
 import type { Audience } from '../data/audiences';
@@ -13,6 +13,7 @@ import type { Programme } from '../data/programmes';
 import { contactNav } from '../data/site';
 import { frenchSpacing } from '../lib/text';
 import Icon from './Icon.astro';
+import InkBranchList from './InkBranchList.astro';
 import LinkButton from './LinkButton.astro';
 
 interface Props {
@@ -66,31 +67,14 @@ const moduleRows = 3 + Number(hasObjectives);
 
     <section class="stakes-panel" aria-labelledby={`${id}-stakes-title`} data-reveal>
       <h3 id={`${id}-stakes-title`} class="stakes-panel__title">{programme.stakesTitle}</h3>
-      <div class="stakes-panel__body">
-        {/* biome-ignore lint/a11y/noRedundantRoles: Safari drops list semantics when list-style is none */}
-        <ol class="stakes" role="list">
-          {
-            programme.stakes.map((stake, index) => (
-              <li class:list={['stake', { 'stake--short': !stake.text }]}>
-                <span class="stake__number" aria-hidden="true">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <div class="stake__text">
-                  <p class="stake__title">{frenchSpacing(stake.title)}</p>
-                  {stake.text && <p>{frenchSpacing(stake.text)}</p>}
-                </div>
-              </li>
-            ))
-          }
-        </ol>
-        {
-          programme.quote && (
-            <blockquote class="stakes-panel__quote">
-              <p>{frenchSpacing(programme.quote)}</p>
-            </blockquote>
-          )
-        }
-      </div>
+      <InkBranchList stakes={programme.stakes} filterId={`${id}-ink`} />
+      {
+        programme.quote && (
+          <blockquote class="stakes-panel__quote">
+            <p>{frenchSpacing(programme.quote)}</p>
+          </blockquote>
+        )
+      }
     </section>
 
     <section class="programme__block" aria-labelledby={`${id}-modules-title`}>
@@ -139,12 +123,14 @@ const moduleRows = 3 + Number(hasObjectives);
   .programme--paper {
     --badge-bg: var(--green-deep);
     --badge-ink: var(--cream);
+    --stakes-bg: color-mix(in srgb, var(--sage) 28%, var(--cream));
   }
 
   .programme--sage {
     --badge-bg: color-mix(in srgb, var(--sage) 25%, var(--cream));
     --badge-ink: var(--green-forest);
     --badge-edge: var(--green-forest);
+    --stakes-bg: color-mix(in srgb, var(--sage) 25%, var(--cream));
   }
 
   .programme__inner {
@@ -231,98 +217,49 @@ const moduleRows = 3 + Number(hasObjectives);
     object-fit: cover;
   }
 
-  /* ---- Why get involved: a deep green panel, cut as a leaf ------------------- */
+  /*
+   * ---- Why get involved: the reasons hung on a branch of ink ----------------------
+   * On a pale sage ground set apart from the chapter, its four corners rounded alike.
+   */
   .stakes-panel {
-    --color-heading: var(--color-on-dark);
-    --color-text: var(--color-on-dark);
     display: grid;
-    gap: var(--space-l);
-    padding: clamp(1.5rem, 1rem + 3vw, 3.5rem);
-    border-radius: 0 3rem;
-    background-color: var(--green-deep);
-    color: var(--color-on-dark);
-  }
-
-  @media (min-width: 64rem) {
-    .stakes-panel {
-      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-      column-gap: var(--space-2xl);
-    }
+    gap: var(--space-2xl);
+    padding: clamp(2rem, 1.25rem + 3vw, 4rem) clamp(1.25rem, 0.5rem + 3vw, 4rem);
+    border: 1px solid color-mix(in srgb, var(--green-forest) 12%, transparent);
+    border-radius: var(--radius-panel);
+    background-color: var(--stakes-bg);
+    /* The branch's ink is thinned on this ground (InkBranchList). */
+    --ink-ground: var(--stakes-bg);
   }
 
   .stakes-panel__title {
+    color: var(--color-heading);
     font-family: var(--font-display);
-    font-size: var(--step-4);
+    font-size: var(--step-3);
     font-weight: var(--weight-medium);
-    line-height: 1.05;
+    line-height: 1.1;
   }
 
-  .stakes-panel__body {
-    display: grid;
-    gap: var(--space-l);
-  }
-
-  /* The numbers share one column (subgrid), as wide as the widest: the texts start level. */
-  .stakes {
-    display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
-    padding: 0;
-    list-style: none;
-  }
-
-  /* One reason per row, its number in gold, rows parted by a fine gold rule. */
-  .stake {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: subgrid;
-    column-gap: var(--space-m);
-    align-items: baseline;
-    padding-block: var(--space-m);
-    border-block-end: 1px solid color-mix(in srgb, var(--gold-light) 45%, transparent);
-  }
-
-  .stake:first-child {
-    padding-block-start: 0;
-  }
-
-  .stake:last-child {
-    padding-block-end: 0;
-    border-block-end: 0;
-  }
-
-  .stake__number {
-    color: var(--color-accent-on-dark);
-    white-space: nowrap;
-    font-family: var(--font-display);
-    font-size: var(--step-4);
-    font-weight: var(--weight-medium);
-    line-height: 1;
-  }
-
-  .stake__text {
-    display: grid;
-    gap: var(--space-3xs);
-  }
-
-  .stake__text p:not(.stake__title) {
-    color: var(--color-on-dark-muted);
-  }
-
-  .stake__title {
-    color: var(--color-on-dark);
-    font-size: var(--step-1);
-    font-weight: var(--weight-bold);
-  }
-
+  /* A word from the deck, quiet: no frame, a fine ink rule above it. */
   .stakes-panel__quote {
+    max-width: 40rem;
     margin: 0;
-    padding-inline-start: var(--space-m);
-    border-inline-start: 3px solid var(--gold-light);
-    color: var(--color-on-dark);
+    padding-block-start: var(--space-s);
+    border-block-start: 1px solid color-mix(in srgb, var(--green-forest) 30%, transparent);
+    color: var(--color-text-muted);
     font-family: var(--font-display);
     font-size: var(--step-1);
-    font-weight: var(--weight-medium);
-    line-height: 1.3;
+    font-style: italic;
+    line-height: 1.35;
+  }
+
+  /* Wide screens: the title above the stem, the quote below its base, both centred. */
+  @media (min-width: 56rem) {
+    .stakes-panel__title,
+    .stakes-panel__quote {
+      justify-self: center;
+      text-align: center;
+    }
   }
 
   /* ---- The modules, as notes pinned side by side ---------------------------- */

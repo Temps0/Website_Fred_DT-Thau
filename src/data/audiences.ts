@@ -30,7 +30,7 @@ export const audiences: Audience[] = [
   {
     id: 'collectivites',
     name: 'Collectivités\u00a0& associations',
-    icon: 'landmark',
+    icon: 'users-round-collaboration',
     summary: 'Sensibiliser et structurer l’action territoriale et grand public.',
   },
 ];

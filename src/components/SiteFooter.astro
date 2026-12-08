@@ -2,8 +2,8 @@
 /**
  * The last cover of the page: one deep green field, as the charter's conclusion pages.
  * The logo beside the name opens it, the site map and the address sit beside them on panels
- * a tone step above the field, the questionnaire is the one gold thing on it and the one
- * thing to click, and the legal line closes it.
+ * a tone step above the field, the questionnaire is the one gold thing on it, and the legal
+ * line closes it.
  */
 import { Image } from 'astro:assets';
 import logo from '../assets/dtt-logo.png';
@@ -19,7 +19,8 @@ import {
 } from '../data/site';
 import ToComplete from './ToComplete.astro';
 
-const siteMap = [{ href: '/', label: 'Accueil' }, ...mainNav, contactNav];
+// In the order of the sitemap (src/lib/site-pages.ts); the legal pages close the footer.
+const siteMap = [{ href: '/', label: 'Accueil' }, ...mainNav, contactNav, surveyNav];
 const year = new Date().getFullYear();
 ---
 
