@@ -26,6 +26,14 @@ if (!survey) {
 }
 const { title, intro, duration, sections } = survey.data;
 const questions = sections.flatMap((section) => section.questions);
+// The parts of the index: the sections of questions, then the optional contact details.
+const parts = [
+  ...sections.map((section, sectionIndex) => ({
+    id: `survey-section-${sectionIndex}`,
+    title: frenchSpacing(section.title),
+  })),
+  { id: 'survey-contact-title', title: 'Être recontacté (facultatif)' },
+];
 
 const outcome =
   Astro.request.method === 'POST'
@@ -96,23 +104,31 @@ const titlePrefix = outcome !== undefined ? 'Erreur : ' : isSent ? 'Merci : ' : 
       {
         !isSent && (
           <nav class="survey-index" aria-label="Parties du questionnaire">
-            <p class="survey-index__title">En {sections.length + 1}&nbsp;parties</p>
-            {/* biome-ignore lint/a11y/noRedundantRoles: Safari drops list semantics when list-style is none */}
-            <ol class="survey-index__list" role="list">
-              {sections.map((section, sectionIndex) => (
-                <li>
-                  <a href={`#survey-section-${sectionIndex}`} data-survey-part>
-                    {frenchSpacing(section.title)}
-                    <span class="survey-index__done">
-                      <Icon name="check" />
-                    </span>
-                  </a>
-                </li>
-              ))}
-              <li>
-                <a href="#survey-contact-title">Être recontacté (facultatif)</a>
-              </li>
-            </ol>
+            <p class="survey-index__title">En {parts.length}&nbsp;parties</p>
+            <div class="survey-steps" data-survey-steps>
+              {/* biome-ignore lint/a11y/noRedundantRoles: Safari drops list semantics when list-style is none */}
+              <ol class="survey-steps__list" role="list">
+                {parts.map((part, partIndex) => (
+                  <li>
+                    <a class="survey-steps__link" href={`#${part.id}`} data-survey-part>
+                      <span class="survey-steps__dot">
+                        <Icon name="check" />
+                      </span>
+                      <span class="survey-steps__label">
+                        <span class="survey-steps__count">
+                          Partie {partIndex + 1} sur {parts.length}
+                          <span class="visually-hidden">&nbsp;:</span>
+                        </span>
+                        <span class="survey-steps__name">{part.title}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+              <p class="survey-steps__hint" aria-hidden="true">
+                Choisissez un point pour aller à une partie.
+              </p>
+            </div>
             <p class="survey-index__progress" data-survey-progress hidden></p>
             <p>Les questions marquées «&nbsp;obligatoire&nbsp;» doivent être remplies.</p>
           </nav>
@@ -234,6 +250,7 @@ const titlePrefix = outcome !== undefined ? 'Erreur : ' : isSent ? 'Merci : ' : 
 <script>
   import '../scripts/submit-once';
   import '../scripts/survey-progress';
+  import '../scripts/survey-position';
 </script>
 
 <style>
@@ -280,29 +297,170 @@ const titlePrefix = outcome !== undefined ? 'Erreur : ' : isSent ? 'Merci : ' : 
     line-height: var(--leading-display);
   }
 
-  .survey-index__list {
-    display: grid;
-    gap: var(--space-2xs);
+  /*
+   * One dot per part on a rail, each a link to its part. The rail fills up as the reader
+   * moves through the questionnaire and the part being read has a ringed dot
+   * (aria-current, set by survey-position). Below the dots, a caption gives the name of the
+   * part being read, or of the dot under the pointer or the keyboard focus. The names stay
+   * in the links for assistive technologies; without JavaScript the dots remain links and
+   * show their names on hover or focus.
+   */
+  .survey-steps {
+    --dot: 1.375rem;
+    --caption: 3.25rem;
+
+    position: relative;
+    padding-block-end: var(--caption);
+  }
+
+  /* The dots never wrap: each takes a full tap target (2.75rem). At the narrowest wide
+     layout (56rem) the index holds about 4.5 of them, so a questionnaire of more than
+     4 parts needs another layout here. */
+  .survey-steps__list {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
     padding: 0;
     list-style: none;
   }
 
-  .survey-index__list a {
-    display: inline-block;
-    padding-block: var(--space-3xs);
+  /* The rail runs from the centre of the first dot to the centre of the last. */
+  .survey-steps__list::before,
+  .survey-steps__list::after {
+    position: absolute;
+    inset-block-start: calc(50% - 1px);
+    inset-inline: calc(var(--tap-min) / 2);
+    height: 2px;
+    content: '';
+  }
+
+  .survey-steps__list::before {
+    background-color: var(--color-border);
+  }
+
+  .survey-steps__list::after {
+    background-color: var(--green-deep);
+    transform: scaleX(var(--survey-fill, 0));
+    transform-origin: left;
+  }
+
+  .survey-steps__link {
+    display: grid;
+    place-items: center;
+    width: var(--tap-min);
+    height: var(--tap-min);
+    border-radius: 50%;
+    color: var(--color-heading);
+    text-decoration: none;
+  }
+
+  /* Above the rail, which the list paints first. */
+  .survey-steps__dot {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: var(--dot);
+    height: var(--dot);
+    border: 2px solid var(--green-deep);
+    border-radius: 50%;
+    background-color: var(--cream);
+    transition:
+      background-color var(--duration-base) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out),
+      transform var(--duration-base) var(--ease-out);
+  }
+
+  .survey-steps__link:hover .survey-steps__dot {
+    transform: scale(1.15);
+  }
+
+  /* The part being read: a ring around its dot. */
+  .survey-steps__link[aria-current] .survey-steps__dot {
+    box-shadow:
+      0 0 0 3px var(--sage),
+      0 0 0 5px var(--green-deep);
+    transform: scale(1.15);
+  }
+
+  /* The check of a part whose questions are all answered (class set by survey-progress);
+     the count below says the same in words. */
+  .survey-steps__dot :global(.icon) {
+    width: 0.875rem;
+    height: 0.875rem;
+    color: var(--cream);
+    opacity: 0;
+  }
+
+  .survey-steps__dot :global(svg) {
+    stroke-width: 3;
+  }
+
+  .survey-steps__link:global(.is-complete) .survey-steps__dot {
+    background-color: var(--green-deep);
+  }
+
+  .survey-steps__link:global(.is-complete) .survey-steps__dot :global(.icon) {
+    opacity: 1;
+  }
+
+  /* The caption, laid in the band kept below the dots (the names are placed from the
+     list, the hint from the whole block: both land in the same band). */
+  .survey-steps__label,
+  .survey-steps__hint {
+    position: absolute;
+    inset-inline: 0;
+    display: grid;
+    align-content: end;
+    height: var(--caption);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-fast) var(--ease-out);
+  }
+
+  .survey-steps__label {
+    inset-block-start: 100%;
+  }
+
+  .survey-steps__hint {
+    inset-block-end: 0;
+  }
+
+  .survey-steps__count {
+    color: var(--color-text-muted);
+    font-size: var(--step--1);
+  }
+
+  .survey-steps__name {
+    overflow: hidden;
     font-weight: var(--weight-semibold);
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
-  /* A part whose questions are all answered gets a check (decorative: the count below the
-     list says the same in words). */
-  .survey-index__done {
-    display: none;
-    vertical-align: middle;
-    margin-inline-start: var(--space-3xs);
+  .survey-steps__hint {
+    color: var(--color-text-muted);
+    font-size: var(--step--1);
   }
 
-  .survey-index__list a:global(.is-complete) .survey-index__done {
-    display: inline-flex;
+  /* The dot under the pointer or the keyboard focus names its part; otherwise the part being
+     read; before the first part, a hint. */
+  .survey-steps__link:hover .survey-steps__label,
+  .survey-steps__link:focus-visible .survey-steps__label,
+  .survey-steps:not(:has(.survey-steps__link:hover, :focus-visible))
+    [aria-current]
+    .survey-steps__label,
+  .survey-steps:not(:has(.survey-steps__link:hover, :focus-visible, [aria-current]))
+    .survey-steps__hint {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .survey-steps__dot,
+    .survey-steps__label,
+    .survey-steps__hint {
+      transition: none;
+    }
   }
 
   .survey-index__progress {
