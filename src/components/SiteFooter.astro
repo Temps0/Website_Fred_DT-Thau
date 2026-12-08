@@ -19,7 +19,8 @@ import {
 } from '../data/site';
 import ToComplete from './ToComplete.astro';
 
-const siteMap = [{ href: '/', label: 'Accueil' }, ...mainNav, contactNav];
+// In the order of the sitemap (src/lib/site-pages.ts); the legal pages close the footer.
+const siteMap = [{ href: '/', label: 'Accueil' }, ...mainNav, contactNav, surveyNav];
 const year = new Date().getFullYear();
 ---
 
