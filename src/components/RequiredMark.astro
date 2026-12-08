@@ -1,0 +1,25 @@
+---
+/**
+ * The red asterisk of a required question. Screen readers hear "(obligatoire)" instead of
+ * the asterisk; the page explains the asterisk to sighted visitors once, before the form.
+ * In that explanation (`decorative`), the asterisk is shown only: the sentence says it.
+ */
+interface Props {
+  decorative?: boolean;
+}
+
+const { decorative = false } = Astro.props;
+---
+
+<span class="required-mark"><span aria-hidden="true">*</span>{
+    !decorative && <span class="visually-hidden"> (obligatoire)</span>
+  }</span>
+
+<style>
+  /* Set after a space, like the text it marks. The site's danger red: 5.7:1 on the sand
+     panels of the questions, 4.7:1 on sage. */
+  .required-mark {
+    color: var(--color-danger);
+    font-weight: var(--weight-semibold);
+  }
+</style>
