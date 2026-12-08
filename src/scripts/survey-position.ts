@@ -15,8 +15,13 @@ if (steps) {
     },
   );
 
-  // A line across the upper part of the window, where the eye reads.
-  const readingLine = () => window.innerHeight * 0.4;
+  // A line across the upper part of the window, where the eye reads, yet below the bars
+  // stuck at the top (the scroll padding): an anchor lands its part's title just below
+  // them, and on a short window 40 % of its height would fall above that part.
+  const readingLine = () => {
+    const covered = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+    return Math.max(window.innerHeight * 0.4, (Number.isNaN(covered) ? 0 : covered) + 1);
+  };
 
   const update = () => {
     const line = readingLine();

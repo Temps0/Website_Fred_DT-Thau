@@ -104,9 +104,9 @@ const titlePrefix = outcome !== undefined ? 'Erreur : ' : isSent ? 'Merci : ' : 
     <div class="container survey-layout">
       {
         !isSent && (
-          <nav class="survey-index" aria-label="Parties du questionnaire">
+          <div class="survey-index">
             <p class="survey-index__title">En {parts.length}&nbsp;parties</p>
-            <div class="survey-steps" data-survey-steps>
+            <nav class="survey-steps" aria-label="Parties du questionnaire" data-survey-steps>
               {/* biome-ignore lint/a11y/noRedundantRoles: Safari drops list semantics when list-style is none */}
               <ol class="survey-steps__list" role="list">
                 {parts.map((part, partIndex) => (
@@ -117,8 +117,13 @@ const titlePrefix = outcome !== undefined ? 'Erreur : ' : isSent ? 'Merci : ' : 
                       </span>
                       <span class="survey-steps__label">
                         <span class="survey-steps__count">
-                          Partie {partIndex + 1} sur {parts.length}
-                          <span class="visually-hidden">&nbsp;:</span>
+                          <span class="survey-steps__count-long">
+                            Partie {partIndex + 1} sur {parts.length}
+                            <span class="visually-hidden">&nbsp;:</span>
+                          </span>
+                          <span class="survey-steps__count-short" aria-hidden="true">
+                            {partIndex + 1}/{parts.length}
+                          </span>
                         </span>
                         <span class="survey-steps__name">{part.title}</span>
                       </span>
@@ -127,15 +132,17 @@ const titlePrefix = outcome !== undefined ? 'Erreur : ' : isSent ? 'Merci : ' : 
                 ))}
               </ol>
               <p class="survey-steps__hint" aria-hidden="true">
-                Choisissez un point pour aller à une partie.
+                Choisissez une partie ci-dessus.
+              </p>
+            </nav>
+            <div class="survey-index__info">
+              <p class="survey-index__progress" data-survey-progress hidden></p>
+              <p>
+                Les questions marquées d’un astérisque
+                <RequiredMark decorative /> doivent être remplies.
               </p>
             </div>
-            <p class="survey-index__progress" data-survey-progress hidden></p>
-            <p>
-              Les questions marquées d’un astérisque
-              <RequiredMark decorative /> doivent être remplies.
-            </p>
-          </nav>
+          </div>
         )
       }
       <div class="survey-main flow flow--l">
@@ -258,14 +265,63 @@ const titlePrefix = outcome !== undefined ? 'Erreur : ' : isSent ? 'Merci : ' : 
 </script>
 
 <style>
-  /* The index of parts on the left (sticky on wide screens), the form on the right. */
-  .survey-layout {
+  .survey-index,
+  .survey-index__info {
     display: grid;
-    gap: var(--space-xl);
+    gap: var(--space-m);
   }
 
+  .survey-index {
+    padding: var(--space-l);
+    background-color: var(--sage);
+  }
+
+  /*
+   * On narrower screens the index sits above the form, and only its dots stay on screen,
+   * as a bar stuck below the site header: the index loosens into blocks of the layout,
+   * the bar among them, so that it sticks across the whole form rather than within the
+   * index. The layout is a plain block there: a grid item would stick within its own row
+   * only. Anchors land below the bar.
+   *
+   * The bar sticks only on screens tall enough to spare its height (not a phone held
+   * sideways, nor a page zoomed to 200 %), and with scripting: without it the site
+   * header unfolds its menu and would hide the bar.
+   */
+  @media (width < 56rem) and (height >= 30rem) and (scripting: enabled) {
+    :global(html:has(.survey-steps)) {
+      --survey-bar: calc(var(--tap-min) + 1.5rem + 2 * var(--space-2xs));
+
+      scroll-padding-top: calc(var(--header-height) + var(--survey-bar) + var(--space-l));
+    }
+  }
+
+  @media (width < 56rem) {
+    .survey-index {
+      display: contents;
+    }
+
+    .survey-index > * {
+      padding-inline: var(--space-l);
+      background-color: var(--sage);
+    }
+
+    .survey-index__title {
+      padding-block-start: var(--space-l);
+    }
+
+    .survey-index__info {
+      padding-block: var(--space-2xs) var(--space-l);
+    }
+
+    .survey-index + .survey-main {
+      margin-block-start: var(--space-xl);
+    }
+  }
+
+  /* The index of parts on the left (sticky), the form on the right. */
   @media (min-width: 56rem) {
     .survey-layout {
+      display: grid;
       grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
       align-items: start;
       column-gap: var(--space-2xl);
@@ -284,13 +340,6 @@ const titlePrefix = outcome !== undefined ? 'Erreur : ' : isSent ? 'Merci : ' : 
     .survey-index + .survey-main {
       grid-column: 2;
     }
-  }
-
-  .survey-index {
-    display: grid;
-    gap: var(--space-m);
-    padding: var(--space-l);
-    background-color: var(--sage);
   }
 
   .survey-index__title {
@@ -435,6 +484,10 @@ const titlePrefix = outcome !== undefined ? 'Erreur : ' : isSent ? 'Merci : ' : 
     font-size: var(--step--1);
   }
 
+  .survey-steps__count-short {
+    display: none;
+  }
+
   .survey-steps__name {
     overflow: hidden;
     font-weight: var(--weight-semibold);
@@ -457,6 +510,60 @@ const titlePrefix = outcome !== undefined ? 'Erreur : ' : isSent ? 'Merci : ' : 
   .survey-steps:not(:has(.survey-steps__link:hover, :focus-visible, [aria-current]))
     .survey-steps__hint {
     opacity: 1;
+  }
+
+  /* The bar of narrower screens, with a single line of caption and a short count (the
+     full count stays for screen readers): the screen height and width are precious
+     there. --survey-bar gives its height. */
+  @media (width < 56rem) {
+    .survey-steps {
+      --caption: 1.5rem;
+
+      padding-block: var(--space-2xs) calc(var(--caption) + var(--space-2xs));
+    }
+
+    .survey-steps__count-long {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .survey-steps__count-short {
+      display: inline;
+    }
+
+    .survey-steps__label {
+      display: flex;
+      align-items: center;
+      gap: 0.4em;
+    }
+
+    .survey-steps__count {
+      flex: none;
+    }
+
+    .survey-steps__hint {
+      inset-block-end: var(--space-2xs);
+      inset-inline: var(--space-l);
+      display: block;
+      overflow: hidden;
+      line-height: var(--caption);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  /* Stuck below the site header (see the index above for when). Sticky also places the
+     caption, as relative does otherwise. */
+  @media (width < 56rem) and (height >= 30rem) and (scripting: enabled) {
+    .survey-steps {
+      position: sticky;
+      z-index: 2;
+      top: var(--header-height);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
