@@ -83,6 +83,12 @@ Politique de confidentialité (`/confidentialite/`) et formulaires :
       l’explication du principe « Flexible », rédigées d’après le brief et le catalogue.
 - [ ] Sur la page Approche, « des étudiants » est devenu « des participants », pour couvrir
       les trois publics.
+- [ ] Page Approche, qui réunit désormais « Mon approche » et « Qui suis-je ? » : le titre
+      de l’onglet (« Mon approche de la formation, et qui je suis »), la description pour les
+      moteurs de recherche, la phrase sous le titre (« … : ma façon de former, et qui la
+      porte. »), les deux boutons (« Découvrir mon approche », « Qui suis-je ? ») et la phrase
+      d’ouverture de la partie Approche (« Quatre principes guident chacune de mes
+      formations. »).
 - [ ] Adresse sur la page Contact : si le siège est une adresse personnelle, elle reste
       obligatoire dans les mentions légales mais peut être retirée de la page Contact.
 

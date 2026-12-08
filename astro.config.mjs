@@ -61,8 +61,10 @@ export default defineConfig({
   compressHTML: true,
   // Pages are served as /page/ directories; internal links always end with a slash.
   build: { format: 'directory' },
-  // Former address of the about page, from before the site spoke in the first person.
+  // Former addresses of the about page, now the second part of the approach page: from
+  // before the site spoke in the first person, then as a page of its own.
   redirects: {
-    '/qui-sommes-nous/': '/qui-suis-je/',
+    '/qui-sommes-nous/': '/approche/#qui-suis-je',
+    '/qui-suis-je/': '/approche/#qui-suis-je',
   },
 });
