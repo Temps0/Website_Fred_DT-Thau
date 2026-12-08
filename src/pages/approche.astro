@@ -1,49 +1,215 @@
 ---
+import { Picture } from 'astro:assets';
+import FounderPortrait from '../components/FounderPortrait.astro';
+import KeyFacts from '../components/KeyFacts.astro';
 import LinkButton from '../components/LinkButton.astro';
 import PageHero from '../components/PageHero.astro';
 import PrincipleList from '../components/PrincipleList.astro';
+import ToComplete from '../components/ToComplete.astro';
 import { photos } from '../data/photos';
-import { area } from '../data/site';
+import { area, brand, founder } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { frenchSpacing } from '../lib/text';
+
+const values = [
+  { title: 'Pédagogie', text: 'Rendre les sujets complexes accessibles, sans jargon.' },
+  { title: 'Pragmatisme', text: 'Privilégier ce qui est utile et faisable pour votre structure.' },
+  {
+    title: 'Responsabilité',
+    text: 'Agir avec exigence et honnêteté, sans culpabiliser ni promettre l’impossible.',
+  },
+];
 ---
 
 <BaseLayout
-  title="Mon approche : accessible, concrète, locale, flexible"
-  description="Une approche professionnalisante de la transition écologique : accessible, concrète, ancrée dans le Bassin de Thau et adaptée à chaque public."
+  title="Mon approche de la formation, et qui je suis"
+  description="Une approche professionnalisante de la transition écologique, accessible, concrète et ancrée dans le Bassin de Thau, portée par Frédéric Dessombs à Mèze."
 >
   <PageHero
     lines={['Une approche', 'professionnalisante']}
-    titleId="approach-title"
+    titleId="page-title"
     size="m"
     photo={photos.strategyWorkshop}
   >
     <p class="lead">
-      Une expertise de la transition écologique et un ancrage local dans le {area}&nbsp;: quatre
-      principes guident chacune de mes formations.
+      Une expertise de la transition écologique et un ancrage local dans le {area}&nbsp;: ma
+      façon de former, et qui la porte.
     </p>
+    <div class="actions">
+      <LinkButton href="#approche">Découvrir mon approche</LinkButton>
+      <LinkButton href="#qui-suis-je" variant="secondary">Qui suis-je&nbsp;?</LinkButton>
+    </div>
   </PageHero>
 
-  <section class="chapter chapter--paper" aria-label="Mes quatre principes">
-    <div class="container flow flow--l" data-reveal>
-      <PrincipleList as="h2" layout="rows" />
-    </div>
-  </section>
-
-  <section class="chapter chapter--sage" aria-labelledby="practice-title">
-    <div class="container next" data-reveal>
-      <h2 id="practice-title">Ces principes, en pratique</h2>
-      <p class="lead">
-        Des modules courts, des exercices et des cas d’entreprise&nbsp;: découvrez les
-        programmes proposés aux écoles, aux entreprises et aux collectivités.
-      </p>
-      <div class="actions">
-        <LinkButton href="/programmes/">Découvrir les programmes</LinkButton>
+  {/* ---- Part 1: the approach ---------------------------------------------- */}
+  <section id="approche" class="part" aria-labelledby="approach-title">
+    <div class="chapter chapter--paper">
+      <div class="container flow flow--xl">
+        <div class="chapter-intro" data-reveal>
+          <h2 id="approach-title" class="part-title">Mon approche</h2>
+          <p class="lead">Quatre principes guident chacune de mes formations.</p>
+        </div>
+        <PrincipleList as="h3" layout="rows" />
       </div>
     </div>
+
+    <section class="chapter chapter--sage" aria-labelledby="practice-title">
+      <div class="container next" data-reveal>
+        <h3 id="practice-title" class="chapter-title">Ces principes, en pratique</h3>
+        <p class="lead">
+          Des modules courts, des exercices et des cas d’entreprise&nbsp;: découvrez les
+          programmes proposés aux écoles, aux entreprises et aux collectivités.
+        </p>
+        <div class="actions">
+          <LinkButton href="/programmes/">Découvrir les programmes</LinkButton>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  {/* ---- Part 2: who I am --------------------------------------------------- */}
+  <section id="qui-suis-je" class="part" aria-labelledby="about-title">
+    <div class="chapter chapter--lagoon">
+      <div class="container flow flow--xl">
+        <div class="chapter-intro" data-reveal>
+          <h2 id="about-title" class="part-title">Qui suis-je&nbsp;?</h2>
+          <p class="lead">
+            {brand.name} est née d’une conviction&nbsp;: rendre la transition écologique
+            compréhensible et permettre aux acteurs du {area} de passer de la réflexion à
+            l’action.
+          </p>
+        </div>
+        <section class="split" aria-labelledby="origin-title" data-reveal>
+          <h3 id="origin-title" class="chapter-title">L’origine du projet</h3>
+          <p class="statement">
+            <ToComplete>l’histoire du projet en quelques phrases&nbsp;: le déclic, le constat, l’envie</ToComplete>
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <section class="chapter chapter--paper" aria-labelledby="founder-title">
+      <div class="container founder" data-reveal>
+        <FounderPortrait />
+        <div class="flow flow--m">
+          <h3 id="founder-title" class="chapter-title">Qui porte le projet</h3>
+          <p class="lead">
+            <strong>{founder.name}</strong><br />
+            {founder.role}
+          </p>
+          <dl class="founder__facts">
+            <div>
+              <dt>Parcours</dt>
+              <dd><ToComplete>expériences professionnelles marquantes</ToComplete></dd>
+            </div>
+            <div>
+              <dt>Expertise</dt>
+              <dd><ToComplete>compétences en transition écologique, RSE et formation</ToComplete></dd>
+            </div>
+            <div>
+              <dt>Formations et certifications</dt>
+              <dd><ToComplete>diplômes, certifications, références vérifiables</ToComplete></dd>
+            </div>
+          </dl>
+          <p><a href={founder.linkedin}>Profil LinkedIn de {founder.name}</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter chapter--lagoon" aria-labelledby="values-title">
+      <div class="container engagement" data-reveal>
+        <div class="flow flow--l">
+          <div class="flow flow--m">
+            <h3 id="values-title" class="chapter-title">Mon engagement</h3>
+            <p class="lead">
+              Une approche fondée sur trois valeurs, avec un ancrage particulier dans les
+              réalités du {area}.
+            </p>
+          </div>
+          {/* biome-ignore lint/a11y/noRedundantRoles: Safari drops list semantics when list-style is none */}
+          <ul class="values" role="list" data-reveal>
+            {
+              values.map((value) => (
+                <li>
+                  <h4 class="values__title">{value.title}</h4>
+                  <p>{value.text}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        {/* The territory the commitments answer to; the dead pine already illustrates the
+            "locale" principle above, so it is not shown twice on the page. */}
+        <figure class="engagement__figure">
+          <Picture
+            formats={['avif', 'webp']}
+            class="engagement__photo"
+            src={photos.oysterParks.src}
+            alt={photos.oysterParks.alt}
+            widths={[480, 720, 960]}
+            sizes="(min-width: 94rem) 37.5rem, (min-width: 56rem) 38vw, 100vw"
+          />
+          <figcaption class="engagement__caption">{frenchSpacing(photos.oysterParks.caption)}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter chapter--sand" aria-labelledby="facts-title">
+      <div class="container brief" data-reveal>
+        {/* A low-carbon decision in a company's daily work, what the training leads to. The
+            workshops are already shown by the hero and the principles. */}
+        <figure class="brief__figure">
+          <Picture
+            formats={['avif', 'webp']}
+            class="brief__photo"
+            src={photos.cargoBike.src}
+            alt={photos.cargoBike.alt}
+            widths={[480, 720, 960]}
+            sizes="(min-width: 94rem) 37.5rem, (min-width: 56rem) 38vw, 100vw"
+          />
+          <figcaption class="brief__caption">{frenchSpacing(photos.cargoBike.caption)}</figcaption>
+        </figure>
+        <div class="flow flow--l">
+          <h3 id="facts-title" class="chapter-title">{brand.name} en bref</h3>
+          <KeyFacts />
+        </div>
+      </div>
+    </section>
   </section>
 </BaseLayout>
 
 <style>
+  /*
+   * The page holds two parts, the approach and who carries it. Each part opens with a
+   * heading in the title serif, a size above the chapter headings, so the outline of the
+   * page reads at a glance; the chapters inside keep the look of a chapter heading.
+   */
+  .part-title {
+    font-family: var(--font-display);
+    /* 48px on a phone to 96px, the size of the page title: well above the chapters, 32
+       to 60px. */
+    font-size: clamp(3rem, 1rem + 6vw, 6rem);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
+  }
+
+  /* Reached from the hero or the menu, a part starts right under the sticky header: the
+     extra room scroll-padding-top keeps there would show a strip of the field above. The
+     chapter's own padding gives its heading room. */
+  .part {
+    scroll-margin-top: calc(-1 * var(--space-l));
+  }
+
+  .chapter-title {
+    font-size: var(--step-4);
+  }
+
+  .flow--xl {
+    --flow-space: var(--space-2xl);
+  }
+
+  /* Heading, lead and action of the practice chapter on one line on wide screens. */
   .next {
     display: grid;
     gap: var(--space-m);
@@ -55,5 +221,129 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       align-items: baseline;
       column-gap: var(--space-xl);
     }
+  }
+
+  /* Heading on the left, what it introduces on the right, on the columns of the part's
+     intro just above it. */
+  .split {
+    display: grid;
+    gap: var(--space-m);
+  }
+
+  @media (min-width: 56rem) {
+    .split {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: baseline;
+    }
+  }
+
+  .statement {
+    font-size: var(--step-1);
+  }
+
+  .founder {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  @media (min-width: 48rem) {
+    .founder {
+      grid-template-columns: auto minmax(0, 40rem);
+      justify-content: start;
+      column-gap: clamp(3rem, 1rem + 6vw, 8rem);
+    }
+  }
+
+  .founder__facts {
+    display: grid;
+    gap: var(--space-m);
+  }
+
+  .founder__facts dt {
+    color: var(--color-heading);
+    font-weight: var(--weight-semibold);
+  }
+
+  .founder__facts dd {
+    margin: 0;
+  }
+
+  /* The commitments on the left, the territory they answer to on the right. */
+  .engagement {
+    display: grid;
+    gap: var(--space-2xl);
+  }
+
+  @media (min-width: 56rem) {
+    .engagement {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: center;
+    }
+  }
+
+  .engagement__figure {
+    margin: 0;
+  }
+
+  .engagement__photo {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  .engagement__caption {
+    margin-block-start: var(--space-2xs);
+    color: var(--color-text-muted);
+    font-size: var(--step--1);
+  }
+
+  .values {
+    display: grid;
+    gap: var(--space-l);
+    padding: 0;
+    list-style: none;
+  }
+
+  .values li > * + * {
+    margin-block-start: var(--space-xs);
+  }
+
+  .values__title {
+    color: var(--color-accent-text);
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-display);
+  }
+
+  /* The picture of the work on the left, the facts about who does it on the right. */
+  .brief {
+    display: grid;
+    gap: var(--space-xl);
+  }
+
+  @media (min-width: 56rem) {
+    .brief {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: center;
+      column-gap: var(--space-2xl);
+    }
+  }
+
+  .brief__figure {
+    margin: 0;
+  }
+
+  .brief__photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .brief__caption {
+    margin-block-start: var(--space-2xs);
+    color: var(--color-text-muted);
+    font-size: var(--step--1);
   }
 </style>
