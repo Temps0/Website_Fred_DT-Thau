@@ -24,7 +24,7 @@ export const audiences: Audience[] = [
   {
     id: 'pme',
     name: 'TPE / PME',
-    icon: 'factory',
+    icon: 'building-complex',
     summary: 'Engager les collaborateurs dans une stratégie RSE pragmatique.',
   },
   {
