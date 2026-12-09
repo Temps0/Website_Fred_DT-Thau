@@ -26,7 +26,8 @@
           {
             "id": "secteur-autre",
             "type": "short-text",
-            "label": "Si « Autre », précisez votre secteur"
+            "label": "Si « Autre », précisez votre secteur",
+            "showIf": { "question": "secteur", "answer": "Autre" }
           },
           {
             "id": "effectif",

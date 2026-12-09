@@ -1,5 +1,6 @@
 import { z } from 'astro/zod';
 import {
+  isQuestionAsked,
   SURVEY_CONSENT_FIELD,
   SURVEY_EMAIL_FIELD,
   type SurveyAnswer,
@@ -64,10 +65,14 @@ function answerError(question: SurveyQuestion, answer: SurveyAnswer): string | u
   }
 }
 
-/** Answers ready to store: empty optional answers left out, notes as numbers. */
+/**
+ * Answers ready to store: empty optional answers left out, notes as numbers. A question
+ * not asked (its showIf unmet) is left out too, even if its hidden field kept some text.
+ */
 function storedAnswers(questions: SurveyQuestion[], answers: Record<string, SurveyAnswer>) {
   const stored: Record<string, string | string[] | number> = {};
   for (const question of questions) {
+    if (!isQuestionAsked(question, answers)) continue;
     const answer = answers[question.id];
     if (answer === '' || (Array.isArray(answer) && answer.length === 0)) continue;
     stored[question.id] = question.type === 'scale' ? Number(answer) : answer;
@@ -96,6 +101,7 @@ export async function handleSurveyPost(
 
   const errors: Record<string, string> = {};
   for (const question of survey.questions) {
+    if (!isQuestionAsked(question, values.answers)) continue;
     const error = answerError(question, values.answers[question.id] ?? '');
     if (error) errors[question.id] = error;
   }

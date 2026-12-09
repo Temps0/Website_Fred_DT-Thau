@@ -14,7 +14,12 @@ import TextField from '../components/TextField.astro';
 import { area, brand } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { handleSurveyPost, type SurveyValues } from '../lib/server/survey-response';
-import { questionAnchorId, SURVEY_CONSENT_FIELD, SURVEY_EMAIL_FIELD } from '../lib/survey';
+import {
+  isQuestionAsked,
+  questionAnchorId,
+  SURVEY_CONSENT_FIELD,
+  SURVEY_EMAIL_FIELD,
+} from '../lib/survey';
 import { frenchSpacing } from '../lib/text';
 
 // Rendered on each request: the page receives the form post and shows its outcome.
@@ -201,6 +206,7 @@ const titlePrefix = outcome !== undefined ? 'Erreur : ' : isSent ? 'Merci : ' : 
                     question={question}
                     value={values.answers?.[question.id]}
                     error={errors[question.id]}
+                    asked={isQuestionAsked(question, values.answers ?? {})}
                   />
                 ))}
               </section>
@@ -603,11 +609,11 @@ const titlePrefix = outcome !== undefined ? 'Erreur : ' : isSent ? 'Merci : ' : 
     display: grid;
   }
 
-  .survey-index__progress :global(.survey-progress__total) {
-    text-decoration-line: underline;
-    text-decoration-color: var(--green-deep);
-    text-decoration-thickness: 0.125em;
-    text-underline-offset: 0.2em;
+  /* A line drawn under the window of the total's digits: it stays put while they roll
+     (an underline does not reach into the columns, and on the digits it would roll). */
+  .survey-index__progress :global(.survey-progress__total .rolling-number__digits) {
+    background: linear-gradient(var(--green-deep) 0 0) 0 93% / 100%
+      0.125em no-repeat;
   }
 
   /* Each part on its own sand panel: a tone step instead of a dividing line. */
