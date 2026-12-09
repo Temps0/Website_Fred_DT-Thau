@@ -380,10 +380,13 @@ const titlePrefix = outcome !== undefined ? 'Erreur : ' : isSent ? 'Merci : ' : 
   /* The rail runs from the centre of the first dot to the centre of the last. */
   .survey-steps__list::before,
   .survey-steps__list::after {
+    --rail: 0.1875rem;
+
     position: absolute;
-    inset-block-start: calc(50% - 1px);
+    inset-block-start: calc(50% - var(--rail) / 2);
     inset-inline: calc(var(--tap-min) / 2);
-    height: 2px;
+    height: var(--rail);
+    border-radius: var(--rail);
     content: '';
   }
 
@@ -391,10 +394,10 @@ const titlePrefix = outcome !== undefined ? 'Erreur : ' : isSent ? 'Merci : ' : 
     background-color: var(--color-border);
   }
 
+  /* Clipped rather than scaled to its length, so that its leading end stays round. */
   .survey-steps__list::after {
     background-color: var(--green-deep);
-    transform: scaleX(var(--survey-fill, 0));
-    transform-origin: left;
+    clip-path: inset(0 calc((1 - var(--survey-fill, 0)) * 100%) 0 0 round var(--rail));
   }
 
   .survey-steps__link {
