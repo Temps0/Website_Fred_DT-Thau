@@ -13,9 +13,11 @@ interface Props {
   question: SurveyQuestion;
   value?: SurveyAnswer;
   error?: string;
+  /** Whether the question is asked given the answers so far (see showIf). */
+  asked?: boolean;
 }
 
-const { question, value = '', error } = Astro.props;
+const { question, value = '', error, asked = false } = Astro.props;
 const fieldId = questionFieldId(question);
 const helpId = question.help ? `${fieldId}__help` : undefined;
 const errorId = error ? `${fieldId}__error` : undefined;
@@ -23,6 +25,16 @@ const describedBy = [helpId, errorId].filter(Boolean).join(' ') || undefined;
 const invalid = error ? 'true' : undefined;
 const label = frenchSpacing(question.label);
 const help = question.help ? frenchSpacing(question.help) : undefined;
+
+// A question asked only after a given answer (showIf): survey-conditions shows it then.
+// After a rejected sending with that answer, it is on screen from the start.
+const condition = question.showIf
+  ? {
+      'data-show-if': question.showIf.question,
+      'data-show-if-answer': question.showIf.answer,
+      'data-asked': asked || undefined,
+    }
+  : {};
 
 const isChecked = (option: string) =>
   Array.isArray(value) ? value.includes(option) : value === option;
@@ -44,7 +56,7 @@ const scaleSteps =
 
 {
   (question.type === 'short-text' || question.type === 'long-text') && (
-    <div class:list={['question', { 'question--invalid': error }]}>
+    <div class:list={['question', { 'question--invalid': error }]} {...condition}>
       <label class="question__label" for={fieldId}>
         {label}
         {question.required && <RequiredMark />}
@@ -89,6 +101,7 @@ const scaleSteps =
   (question.type === 'single-choice' || question.type === 'multiple-choice') && (
     <fieldset
       class:list={['question', { 'question--invalid': error }]}
+      {...condition}
       aria-describedby={describedBy}
     >
       <legend class="question__label">
@@ -129,6 +142,7 @@ const scaleSteps =
   question.type === 'scale' && (
     <fieldset
       class:list={['question', { 'question--invalid': error }]}
+      {...condition}
       aria-describedby={describedBy}
     >
       <legend class="question__label">
@@ -169,6 +183,14 @@ const scaleSteps =
 }
 
 <style>
+  /* A question asked after a given answer only: hidden until survey-conditions marks it
+     asked. Without scripting it stays on screen, its label saying when to answer it. */
+  @media (scripting: enabled) {
+    .question[data-show-if]:not([data-asked]) {
+      display: none;
+    }
+  }
+
   .question {
     display: grid;
     gap: var(--space-2xs);
