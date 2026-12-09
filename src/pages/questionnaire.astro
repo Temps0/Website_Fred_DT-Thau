@@ -33,7 +33,7 @@ const parts = [
     id: `survey-section-${sectionIndex}`,
     title: frenchSpacing(section.title),
   })),
-  { id: 'survey-contact-title', title: 'Être recontacté (facultatif)' },
+  { id: 'survey-contact-title', title: 'Être recontacté' },
 ];
 
 const outcome =
@@ -208,7 +208,7 @@ const titlePrefix = outcome !== undefined ? 'Erreur : ' : isSent ? 'Merci : ' : 
 
             <section class="survey__section" aria-labelledby="survey-contact-title">
               <h2 id="survey-contact-title" class="survey__section-title">
-                Souhaitez-vous être recontacté&nbsp;? (facultatif)
+                Souhaitez-vous être recontacté&nbsp;?
               </h2>
               <p>
                 Laissez votre adresse e-mail si vous souhaitez que {brand.name} vous recontacte
@@ -218,7 +218,7 @@ const titlePrefix = outcome !== undefined ? 'Erreur : ' : isSent ? 'Merci : ' : 
               <TextField
                 id={emailFieldId}
                 name={SURVEY_EMAIL_FIELD}
-                label="Votre adresse e-mail (facultatif)"
+                label="Votre adresse e-mail"
                 type="email"
                 autocomplete="email"
                 maxlength={254}
