@@ -352,7 +352,7 @@ const titlePrefix = outcome !== undefined ? 'Erreur : ' : isSent ? 'Merci : ' : 
 
   /*
    * One dot per part on a rail, each a link to its part. The rail fills up as the reader
-   * moves through the questionnaire and the part being read has a ringed dot
+   * moves through the questionnaire and the part being read has a filled dot
    * (aria-current, set by survey-position). Below the dots, a caption gives the name of the
    * part being read, or of the dot under the pointer or the keyboard focus. The names stay
    * in the links for assistive technologies; without JavaScript the dots remain links and
@@ -420,7 +420,6 @@ const titlePrefix = outcome !== undefined ? 'Erreur : ' : isSent ? 'Merci : ' : 
     background-color: var(--cream);
     transition:
       background-color var(--duration-base) var(--ease-out),
-      box-shadow var(--duration-base) var(--ease-out),
       transform var(--duration-base) var(--ease-out);
   }
 
@@ -428,11 +427,10 @@ const titlePrefix = outcome !== undefined ? 'Erreur : ' : isSent ? 'Merci : ' : 
     transform: scale(1.15);
   }
 
-  /* The part being read: a ring around its dot. */
+  /* The part being read: its dot fills in dark green, a little larger. A part fully
+     answered is filled too, with a check: a filled dot without a check is the reader's. */
   .survey-steps__link[aria-current] .survey-steps__dot {
-    box-shadow:
-      0 0 0 3px var(--sage),
-      0 0 0 5px var(--green-deep);
+    background-color: var(--green-deep);
     transform: scale(1.15);
   }
 
