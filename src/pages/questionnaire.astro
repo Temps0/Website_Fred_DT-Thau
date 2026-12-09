@@ -575,8 +575,39 @@ const titlePrefix = outcome !== undefined ? 'Erreur : ' : isSent ? 'Merci : ' : 
     }
   }
 
+  /* Digits of one width throughout, the total like the rolling count. */
   .survey-index__progress {
     font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The parts of the count, built by survey-progress. Each digit of the count is a window
+     one line tall on a column of digits, which rolls to the new value; digits of one width
+     keep the words from shifting as it changes. */
+  .survey-index__progress :global(.rolling-number__digits) {
+    display: inline-flex;
+    vertical-align: top;
+    /* Its columns hold every digit: a copy of the sentence takes the number from the
+       hidden text beside them instead. */
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .survey-index__progress :global(.rolling-number__digit) {
+    display: block;
+    height: 1lh;
+    overflow: hidden;
+  }
+
+  .survey-index__progress :global(.rolling-number__strip) {
+    display: grid;
+  }
+
+  .survey-index__progress :global(.survey-progress__total) {
+    text-decoration-line: underline;
+    text-decoration-color: var(--green-deep);
+    text-decoration-thickness: 0.125em;
+    text-underline-offset: 0.2em;
   }
 
   /* Each part on its own sand panel: a tone step instead of a dividing line. */
