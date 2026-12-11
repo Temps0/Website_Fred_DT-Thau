@@ -1,0 +1,104 @@
+---
+/**
+ * The invitation to the companies' questionnaire, at the foot of every page: a panel drawn
+ * in a matt gold line on the deep green, the question set in the title serif, and under the
+ * text a gold button of its own that leads to the questionnaire.
+ */
+import { area, surveyNav } from '../data/site';
+---
+
+<div class="survey-invite">
+  <div class="survey-invite__text">
+    <p class="survey-invite__question">
+      Entreprise du {area}<span class="survey-invite__mark">&nbsp;?</span>
+    </p>
+    <p class="survey-invite__description">Dites-moi vos besoins.</p>
+  </div>
+  <a class="button survey-invite__button" href={surveyNav.href}>
+    Répondre au questionnaire
+    <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <path d="M14 34 L34 14 M18 14 H34 V30"></path>
+    </svg>
+  </a>
+</div>
+
+<style>
+  /*
+   * A panel with its four corners rounded alike, from the corner scale, and a hairline of
+   * the charter gold rather than a filled band, so it belongs to the green field it lies
+   * on. The gold is still spent here only: on the line, the question mark and the button.
+   */
+  .survey-invite {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-l);
+    padding: var(--space-m);
+    border: var(--border-width) solid var(--color-accent);
+    border-radius: var(--radius-panel);
+  }
+
+  /*
+   * Wide screens: more air inside, and the button set at the far end, so the question at
+   * the top left and the call at the bottom right fill the panel between them.
+   */
+  @media (min-width: 64rem) {
+    .survey-invite {
+      padding: var(--space-l);
+    }
+
+    .survey-invite__button {
+      justify-self: end;
+    }
+  }
+
+  /* The question and what it asks for, read as one block. */
+  .survey-invite__text {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  .survey-invite__question {
+    color: var(--color-on-dark);
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
+    text-wrap: balance;
+  }
+
+  .survey-invite__mark {
+    color: var(--color-accent-on-dark);
+  }
+
+  .survey-invite__description {
+    color: var(--color-on-dark-muted);
+  }
+
+  /*
+   * The site's button, in the gold: anthracite reads on it at 4.7:1. Two classes, so it
+   * wins over the cream the footer gives to every link (one class and one element).
+   */
+  .survey-invite .survey-invite__button {
+    text-wrap: balance;
+    background-color: var(--color-accent);
+    color: var(--anthracite);
+  }
+
+  .survey-invite .survey-invite__button:hover {
+    background-color: var(--color-accent-on-dark);
+  }
+
+  .survey-invite__button svg {
+    flex: none;
+    width: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 5;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .survey-invite__button:hover svg {
+    transform: translate(2px, -2px);
+  }
+</style>
