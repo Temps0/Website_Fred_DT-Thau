@@ -1,44 +1,60 @@
 ---
 /**
- * The invitation to the companies' questionnaire, at the foot of every page: a leaf drawn
- * in a matt gold line on the deep green, the shape of the programme badges, the question
- * set in the title serif, and one link that the whole leaf answers to.
+ * The invitation to the companies' questionnaire, at the foot of every page: a panel drawn
+ * in a matt gold line on the deep green, the question set in the title serif, and under the
+ * text a gold button of its own that leads to the questionnaire.
  */
 import { area, surveyNav } from '../data/site';
 ---
 
 <div class="survey-invite">
-  <p class="survey-invite__question">
-    Entreprise du {area}<span class="survey-invite__mark">&nbsp;?</span>
-  </p>
-  <p class="survey-invite__text">Dites-moi vos besoins.</p>
-  <a class="survey-invite__link" href={surveyNav.href}>
-    <span class="survey-invite__label">Répondre au questionnaire</span>
-    <span class="survey-invite__disc">
-      <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-        <path d="M14 34 L34 14 M18 14 H34 V30"></path>
-      </svg>
-    </span>
+  <div class="survey-invite__text">
+    <p class="survey-invite__question">
+      Entreprise du {area}<span class="survey-invite__mark">&nbsp;?</span>
+    </p>
+    <p class="survey-invite__description">Dites-moi vos besoins.</p>
+  </div>
+  <a class="button survey-invite__button" href={surveyNav.href}>
+    Répondre au questionnaire
+    <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <path d="M14 34 L34 14 M18 14 H34 V30"></path>
+    </svg>
   </a>
 </div>
 
 <style>
   /*
-   * The leaf: two rounded corners facing each other, from the corner scale, and a hairline
-   * of the charter gold rather than a filled band, so it belongs to the green field it lies
-   * on. The gold is still spent here only: on the line, the question mark and the disc.
+   * A panel with its four corners rounded alike, from the corner scale, and a hairline of
+   * the charter gold rather than a filled band, so it belongs to the green field it lies
+   * on. The gold is still spent here only: on the line, the question mark and the button.
    */
   .survey-invite {
-    --leaf: 0 var(--radius-panel);
-    position: relative;
     display: grid;
-    gap: var(--space-2xs);
+    justify-items: start;
+    gap: var(--space-l);
     padding: var(--space-m);
     border: var(--border-width) solid var(--color-accent);
-    border-radius: var(--leaf);
-    transition:
-      background-color var(--duration-base) var(--ease-out),
-      border-color var(--duration-base) var(--ease-out);
+    border-radius: var(--radius-panel);
+  }
+
+  /*
+   * Wide screens: more air inside, and the button set at the far end, so the question at
+   * the top left and the call at the bottom right fill the panel between them.
+   */
+  @media (min-width: 64rem) {
+    .survey-invite {
+      padding: var(--space-l);
+    }
+
+    .survey-invite__button {
+      justify-self: end;
+    }
+  }
+
+  /* The question and what it asks for, read as one block. */
+  .survey-invite__text {
+    display: grid;
+    gap: var(--space-xs);
   }
 
   .survey-invite__question {
@@ -55,84 +71,34 @@ import { area, surveyNav } from '../data/site';
     color: var(--color-accent-on-dark);
   }
 
-  .survey-invite__text {
+  .survey-invite__description {
     color: var(--color-on-dark-muted);
   }
 
-  /* The call, under the question: its words on the left, the gold disc at the far end. */
-  .survey-invite__link {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-s);
-    margin-block-start: var(--space-s);
-    padding-block-start: var(--space-s);
-    border-block-start: var(--border-width) solid
-      color-mix(in srgb, var(--color-accent) 45%, transparent);
-    font-weight: var(--weight-semibold);
-    text-decoration: none;
-  }
-
-  /* The whole leaf is the link's target, so a finger need not find the words. */
-  .survey-invite__link::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: var(--leaf);
-  }
-
-  /* The ring goes round the leaf the link stands for, not round its words only. */
-  .survey-invite__link:focus-visible {
-    outline: none;
-  }
-
-  .survey-invite__link:focus-visible::after {
-    outline: var(--focus-width) solid var(--color-focus);
-    outline-offset: var(--focus-offset);
-  }
-
-  /* Where it breaks beside the disc (phones to small tablets), two even lines. */
-  .survey-invite__label {
+  /*
+   * The site's button, in the gold: anthracite reads on it at 4.7:1. Two classes, so it
+   * wins over the cream the footer gives to every link (one class and one element).
+   */
+  .survey-invite .survey-invite__button {
     text-wrap: balance;
-    text-decoration: underline;
-    text-decoration-color: var(--color-accent);
-    text-decoration-thickness: var(--border-width);
-    text-underline-offset: 0.3em;
-  }
-
-  /* Anthracite on the matt gold: the arrow reads at 4.7:1. */
-  .survey-invite__disc {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: var(--tap-min);
-    height: var(--tap-min);
-    border-radius: 50%;
     background-color: var(--color-accent);
     color: var(--anthracite);
-    transition:
-      background-color var(--duration-base) var(--ease-out),
-      transform var(--duration-base) var(--ease-out);
   }
 
-  .survey-invite__disc svg {
-    width: 1.25rem;
+  .survey-invite .survey-invite__button:hover {
+    background-color: var(--color-accent-on-dark);
+  }
+
+  .survey-invite__button svg {
+    flex: none;
+    width: 1rem;
     fill: none;
     stroke: currentColor;
-    stroke-width: 4;
+    stroke-width: 5;
+    transition: transform var(--duration-base) var(--ease-out);
   }
 
-  /* Lit, the leaf steps up a tone; its line and disc turn to the light gold, which keeps
-     3:1 on the raised green where the charter gold does not. */
-  .survey-invite:hover,
-  .survey-invite:focus-within {
-    border-color: var(--color-accent-on-dark);
-    background-color: var(--green-deep-raised);
-  }
-
-  .survey-invite:hover .survey-invite__disc,
-  .survey-invite:focus-within .survey-invite__disc {
-    background-color: var(--color-accent-on-dark);
-    transform: translate(3px, -3px);
+  .survey-invite__button:hover svg {
+    transform: translate(2px, -2px);
   }
 </style>
