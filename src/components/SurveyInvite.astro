@@ -1,0 +1,138 @@
+---
+/**
+ * The invitation to the companies' questionnaire, at the foot of every page: a leaf drawn
+ * in a matt gold line on the deep green, the shape of the programme badges, the question
+ * set in the title serif, and one link that the whole leaf answers to.
+ */
+import { area, surveyNav } from '../data/site';
+---
+
+<div class="survey-invite">
+  <p class="survey-invite__question">
+    Entreprise du {area}<span class="survey-invite__mark">&nbsp;?</span>
+  </p>
+  <p class="survey-invite__text">Dites-moi vos besoins.</p>
+  <a class="survey-invite__link" href={surveyNav.href}>
+    <span class="survey-invite__label">Répondre au questionnaire</span>
+    <span class="survey-invite__disc">
+      <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <path d="M14 34 L34 14 M18 14 H34 V30"></path>
+      </svg>
+    </span>
+  </a>
+</div>
+
+<style>
+  /*
+   * The leaf: two rounded corners facing each other, from the corner scale, and a hairline
+   * of the charter gold rather than a filled band, so it belongs to the green field it lies
+   * on. The gold is still spent here only: on the line, the question mark and the disc.
+   */
+  .survey-invite {
+    --leaf: 0 var(--radius-panel);
+    position: relative;
+    display: grid;
+    gap: var(--space-2xs);
+    padding: var(--space-m);
+    border: var(--border-width) solid var(--color-accent);
+    border-radius: var(--leaf);
+    transition:
+      background-color var(--duration-base) var(--ease-out),
+      border-color var(--duration-base) var(--ease-out);
+  }
+
+  .survey-invite__question {
+    color: var(--color-on-dark);
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
+    text-wrap: balance;
+  }
+
+  .survey-invite__mark {
+    color: var(--color-accent-on-dark);
+  }
+
+  .survey-invite__text {
+    color: var(--color-on-dark-muted);
+  }
+
+  /* The call, under the question: its words on the left, the gold disc at the far end. */
+  .survey-invite__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s);
+    margin-block-start: var(--space-s);
+    padding-block-start: var(--space-s);
+    border-block-start: var(--border-width) solid
+      color-mix(in srgb, var(--color-accent) 45%, transparent);
+    font-weight: var(--weight-semibold);
+    text-decoration: none;
+  }
+
+  /* The whole leaf is the link's target, so a finger need not find the words. */
+  .survey-invite__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--leaf);
+  }
+
+  /* The ring goes round the leaf the link stands for, not round its words only. */
+  .survey-invite__link:focus-visible {
+    outline: none;
+  }
+
+  .survey-invite__link:focus-visible::after {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+  }
+
+  /* Where it breaks beside the disc (phones to small tablets), two even lines. */
+  .survey-invite__label {
+    text-wrap: balance;
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: var(--border-width);
+    text-underline-offset: 0.3em;
+  }
+
+  /* Anthracite on the matt gold: the arrow reads at 4.7:1. */
+  .survey-invite__disc {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--tap-min);
+    height: var(--tap-min);
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    color: var(--anthracite);
+    transition:
+      background-color var(--duration-base) var(--ease-out),
+      transform var(--duration-base) var(--ease-out);
+  }
+
+  .survey-invite__disc svg {
+    width: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 4;
+  }
+
+  /* Lit, the leaf steps up a tone; its line and disc turn to the light gold, which keeps
+     3:1 on the raised green where the charter gold does not. */
+  .survey-invite:hover,
+  .survey-invite:focus-within {
+    border-color: var(--color-accent-on-dark);
+    background-color: var(--green-deep-raised);
+  }
+
+  .survey-invite:hover .survey-invite__disc,
+  .survey-invite:focus-within .survey-invite__disc {
+    background-color: var(--color-accent-on-dark);
+    transform: translate(3px, -3px);
+  }
+</style>

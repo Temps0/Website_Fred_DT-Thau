@@ -17,6 +17,7 @@ import {
   phoneHref,
   surveyNav,
 } from '../data/site';
+import SurveyInvite from './SurveyInvite.astro';
 import ToComplete from './ToComplete.astro';
 
 // In the order of the sitemap (src/lib/site-pages.ts); the legal pages close the footer.
@@ -46,15 +47,7 @@ const year = new Date().getFullYear();
         </p>
       </div>
 
-      <a class="site-footer__survey" href={surveyNav.href}>
-        <span class="site-footer__survey-title">Entreprise du {area}&nbsp;?</span>
-        <span class="site-footer__survey-text">
-          Dites-moi vos besoins en répondant au questionnaire.
-        </span>
-        <svg class="site-footer__arrow" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-          <path d="M14 34 L34 14 M18 14 H34 V30"></path>
-        </svg>
-      </a>
+      <SurveyInvite />
     </div>
 
     <nav class="site-footer__panel" aria-labelledby="footer-map-title">
@@ -115,7 +108,7 @@ const year = new Date().getFullYear();
   /*
    * One field, not a patchwork: everything laid on it is a tone step of the same deep
    * green, so the foot of the page reads as a single block. The gold is spent once, on
-   * the questionnaire.
+   * the questionnaire (SurveyInvite).
    */
   .site-footer {
     --color-focus: var(--color-accent-on-dark);
@@ -261,51 +254,6 @@ const year = new Date().getFullYear();
     font-style: normal;
     line-height: var(--leading-normal);
     overflow-wrap: anywhere;
-  }
-
-  /* ---- The questionnaire, one gold band and one link ----------------------- */
-  .site-footer__survey {
-    display: grid;
-    gap: var(--space-2xs);
-    padding: var(--space-m);
-    background-color: var(--gold);
-    /* Only anthracite reads on the matt gold at text size (4.7:1). */
-    color: var(--anthracite);
-    text-decoration: none;
-    transition: background-color var(--duration-base) var(--ease-out);
-  }
-
-  /* Two classes, so it wins over the cream given to every link of the footer above
-     (one class and one element): cream on the gold read at 3:1 only. */
-  .site-footer .site-footer__survey {
-    color: var(--anthracite);
-  }
-
-  .site-footer__survey-title {
-    font-size: var(--step-1);
-    font-weight: var(--weight-semibold);
-  }
-
-  .site-footer__arrow {
-    justify-self: end;
-    width: 2.5rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 4;
-    transition: transform var(--duration-base) var(--ease-out);
-  }
-
-  .site-footer__survey:hover,
-  .site-footer__survey:focus-visible {
-    background-color: var(--cream);
-  }
-
-  .site-footer__survey:hover .site-footer__arrow {
-    transform: translate(4px, -4px);
-  }
-
-  .site-footer__survey:focus-visible {
-    outline-color: var(--anthracite);
   }
 
   /* ---- The legal line ------------------------------------------------------ */
