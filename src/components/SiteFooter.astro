@@ -1,9 +1,9 @@
 ---
 /**
  * The last cover of the page: one deep green field, as the charter's conclusion pages.
- * The logo beside the name opens it, the site map and the address sit beside them on panels
- * a tone step above the field, the questionnaire is the one gold thing on it, and the legal
- * line closes it.
+ * The logo beside the name opens it, with the questionnaire, the one gold thing on it, under
+ * them; the site map and the address sit beside them on panels a tone step above the field,
+ * and the legal line closes it.
  */
 import { Image } from 'astro:assets';
 import logo from '../assets/dtt-logo.png';
@@ -26,23 +26,35 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer">
   <div class="container site-footer__inner">
-    <div class="site-footer__brand">
-      <Image
-        class="site-footer__logo"
-        src={logo}
-        alt=""
-        widths={[80, 160, 240]}
-        sizes="80px"
-        loading="lazy"
-      />
-      <div class="site-footer__wordmark">
-        <p class="site-footer__name">{brand.name}</p>
-        <p class="site-footer__tagline">{brand.tagline}</p>
+    <div class="site-footer__lead">
+      <div class="site-footer__brand">
+        <Image
+          class="site-footer__logo"
+          src={logo}
+          alt=""
+          widths={[80, 160, 240]}
+          sizes="80px"
+          loading="lazy"
+        />
+        <div class="site-footer__wordmark">
+          <p class="site-footer__name">{brand.name}</p>
+          <p class="site-footer__tagline">{brand.tagline}</p>
+        </div>
+        <p class="site-footer__statement">
+          Formations à la transition écologique et à la RSE pour les entreprises, les
+          établissements d’enseignement et les collectivités du {area}.
+        </p>
       </div>
-      <p class="site-footer__statement">
-        Formations à la transition écologique et à la RSE pour les entreprises, les
-        établissements d’enseignement et les collectivités du {area}.
-      </p>
+
+      <a class="site-footer__survey" href={surveyNav.href}>
+        <span class="site-footer__survey-title">Entreprise du {area}&nbsp;?</span>
+        <span class="site-footer__survey-text">
+          Dites-moi vos besoins en répondant au questionnaire.
+        </span>
+        <svg class="site-footer__arrow" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <path d="M14 34 L34 14 M18 14 H34 V30"></path>
+        </svg>
+      </a>
     </div>
 
     <nav class="site-footer__panel" aria-labelledby="footer-map-title">
@@ -80,16 +92,6 @@ const year = new Date().getFullYear();
         }
       </address>
     </div>
-
-    <a class="site-footer__survey" href={surveyNav.href}>
-      <span class="site-footer__survey-title">Entreprise du {area}&nbsp;?</span>
-      <span class="site-footer__survey-text">
-        Dites-moi vos besoins en répondant au questionnaire.
-      </span>
-      <svg class="site-footer__arrow" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-        <path d="M14 34 L34 14 M18 14 H34 V30"></path>
-      </svg>
-    </a>
 
     <div class="site-footer__legal">
       <p>© {year} {company.name}</p>
@@ -139,28 +141,41 @@ const year = new Date().getFullYear();
     }
   }
 
-  /* Tablets: the two panels share a row under the brand. */
+  /*
+   * Tablets: the brand and the questionnaire hold the left column, the two panels stack
+   * on the right, beside them.
+   */
   @media (min-width: 40rem) {
     .site-footer__inner {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .site-footer__brand,
-    .site-footer__survey,
+    .site-footer__lead {
+      grid-row: span 2;
+    }
+
     .site-footer__legal {
       grid-column: 1 / -1;
     }
   }
 
-  /* Wide screens: the brand holds the left, the two panels the right. */
+  /* Wide screens: the brand and the questionnaire hold the left, the two panels the right. */
   @media (min-width: 64rem) {
     .site-footer__inner {
       grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr);
     }
 
-    .site-footer__brand {
-      grid-column: 1;
+    .site-footer__lead {
+      grid-row: auto;
     }
+  }
+
+  /* The presentation, then the questionnaire under it: one column, read top to bottom. */
+  .site-footer__lead {
+    display: grid;
+    align-content: start;
+    gap: var(--space-l);
+    max-width: 34rem;
   }
 
   /* ---- The brand ---------------------------------------------------------- */
@@ -170,11 +185,8 @@ const year = new Date().getFullYear();
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     gap: var(--space-m) var(--space-s);
-    /* Stretched to the height of the panels beside it, it keeps its rows together. */
-    align-content: start;
     align-items: center;
     justify-items: start;
-    max-width: 34rem;
   }
 
   /* The logo is drawn in the deep green of this field on a transparent ground: a cream
@@ -281,19 +293,6 @@ const year = new Date().getFullYear();
     stroke: currentColor;
     stroke-width: 4;
     transition: transform var(--duration-base) var(--ease-out);
-  }
-
-  /* From the width where the three parts fit one line, the band becomes one line. */
-  @media (min-width: 48rem) {
-    .site-footer__survey {
-      grid-template-columns: auto minmax(0, 1fr) auto;
-      align-items: center;
-      gap: var(--space-m);
-    }
-
-    .site-footer__arrow {
-      width: 2rem;
-    }
   }
 
   .site-footer__survey:hover,
